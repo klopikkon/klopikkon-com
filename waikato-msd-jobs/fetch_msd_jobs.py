@@ -32,7 +32,7 @@ from openpyxl.utils import get_column_letter
 API_URL = "https://new.my.msd.govt.nz/bin/sep/vacancies/search"
 DETAILS_API_URL = "https://new.my.msd.govt.nz/bin/sep/vacancies/details"
 FSD_WAIKATO_JOB_TRAINING_URL = (
-    "https://www.familyservices.govt.nz/directory/searchresultspublic.htm"
+    "https://directory.familyservices.govt.nz/directory/searchresultspublic.htm"
     "?pageNumber=1&searchRegion=15&cat1=220&expandCategories=false"
     "&searchTerms=&searchByProviderName=false&cat2=259&pageSize=0"
     "&searchCriterion.sortOrder=NAME_AZ"
@@ -299,7 +299,7 @@ PROVIDER_CATEGORY_RULES: list[tuple[str, tuple[str, ...]]] = [
 
 def _fetch_provider_detail_text(pid: str) -> tuple[str, str]:
     """Fetch full untruncated Purpose/About and Services text from viewprovider.htm."""
-    url = f"https://www.familyservices.govt.nz/directory/viewprovider.htm?id={pid}"
+    url = f"https://directory.familyservices.govt.nz/directory/viewprovider.htm?id={pid}"
     page = _fetch_fsd_html(url)
     idx = page.find('id="singleResults"')
     if idx == -1:
@@ -614,7 +614,7 @@ def fetch_waikato_job_training_providers() -> list[dict[str, Any]]:
                 "services": "",
                 "categories": [],
                 "lastUpdated": last_updated,
-                "directoryUrl": f"https://www.familyservices.govt.nz/directory/viewprovider.htm?id={pid}",
+                "directoryUrl": f"https://directory.familyservices.govt.nz/directory/viewprovider.htm?id={pid}",
             }
         )
 
