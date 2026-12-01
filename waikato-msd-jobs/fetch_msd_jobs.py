@@ -691,6 +691,7 @@ def export_to_excel(
     descriptions: dict[str, str],
     output_path: Path,
     providers: list[dict[str, Any]] | None = None,
+    expired_jobs: list[dict[str, Any]] | None = None,
 ) -> None:
     """Write normalized jobs (including Job ID and Position Description) to Excel."""
     wb = Workbook()
@@ -886,6 +887,57 @@ def export_to_excel(
             )
             ws_p.column_dimensions[col_letter].width = min(max(max_len + 3, 12), 40)
 
+    # Tab 3: Jobs Expired (rolling last 100 expired jobs, newest first)
+    ws_e = wb.create_sheet(title="Jobs Expired")
+    e_headers = [
+        "Day",
+        "Expired Date",
+        "Job ID",
+        "Title",
+        "Districts",
+        "Suburbs",
+        "Category",
+        "Pay",
+    ]
+    ws_e.append(e_headers)
+    for col_idx in range(1, len(e_headers) + 1):
+        cell = ws_e.cell(row=1, column=col_idx)
+        cell.fill = header_fill
+        cell.font = header_font
+        cell.alignment = Alignment(horizontal="left", vertical="center")
+
+    expired_list = expired_jobs or []
+    for row_idx, item in enumerate(expired_list, start=2):
+        ws_e.append(
+            [
+                item.get("day", ""),
+                item.get("expiredDate", ""),
+                item.get("vacancyId", ""),
+                item.get("title", ""),
+                item.get("districts", ""),
+                item.get("suburbs", ""),
+                item.get("category", ""),
+                item.get("pay", ""),
+            ]
+        )
+        for col_idx in range(1, len(e_headers) + 1):
+            ws_e.cell(row=row_idx, column=col_idx).alignment = top_align
+        if item.get("url"):
+            t_cell = ws_e.cell(row=row_idx, column=4)
+            t_cell.hyperlink = item["url"]
+            t_cell.font = link_font
+
+    ws_e.freeze_panes = "A2"
+    ws_e.auto_filter.ref = f"A1:{get_column_letter(len(e_headers))}{max(len(expired_list) + 1, 2)}"
+
+    for col_idx in range(1, len(e_headers) + 1):
+        col_letter = get_column_letter(col_idx)
+        max_len = max(
+            len(str(ws_e.cell(row=r, column=col_idx).value or ""))
+            for r in range(1, len(expired_list) + 2)
+        )
+        ws_e.column_dimensions[col_letter].width = min(max(max_len + 3, 14), 45)
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(output_path)
 
@@ -896,6 +948,75 @@ def now_nz() -> datetime:
         return datetime.now(ZoneInfo("Pacific/Auckland"))
     except ZoneInfoNotFoundError:
         return datetime.now(timezone(timedelta(hours=13)))
+
+
+def update_expired_jobs(
+    current_jobs: list[dict[str, Any]],
+    prev_jobs_path: Path,
+    expired_path: Path,
+    updated_nz: datetime,
+    max_entries: int = 100,
+) -> list[dict[str, Any]]:
+    """Compare previous jobs.json against current_jobs and maintain the last 100 expired jobs."""
+    current_ids = {j["vacancyId"] for j in current_jobs if j.get("vacancyId")}
+
+    existing_expired: list[dict[str, Any]] = []
+    if expired_path.exists():
+        try:
+            raw_exp = json.loads(expired_path.read_text(encoding="utf-8"))
+            existing_expired = raw_exp.get("expiredJobs") or []
+        except Exception:
+            existing_expired = []
+
+    # Drop any job that re-opened and is active again
+    existing_expired = [
+        item for item in existing_expired if item.get("vacancyId") not in current_ids
+    ]
+    already_expired_ids = {item.get("vacancyId") for item in existing_expired}
+
+    newly_expired: list[dict[str, Any]] = []
+    if prev_jobs_path.exists():
+        try:
+            prev_data = json.loads(prev_jobs_path.read_text(encoding="utf-8"))
+            prev_jobs = prev_data.get("jobs") or []
+        except Exception:
+            prev_jobs = []
+
+        day_name = updated_nz.strftime("%A")
+        date_str = updated_nz.strftime("%Y-%m-%d")
+        for job in prev_jobs:
+            vid = job.get("vacancyId")
+            if vid and vid not in current_ids and vid not in already_expired_ids:
+                newly_expired.append(
+                    {
+                        "day": day_name,
+                        "expiredDate": date_str,
+                        "vacancyId": vid,
+                        "title": job.get("title", ""),
+                        "districts": job.get("districts", ""),
+                        "suburbs": job.get("suburbs", ""),
+                        "category": job.get("category", ""),
+                        "pay": job.get("pay", ""),
+                        "url": job.get("url", ""),
+                    }
+                )
+                already_expired_ids.add(vid)
+
+    combined = (newly_expired + existing_expired)[:max_entries]
+    expired_path.parent.mkdir(parents=True, exist_ok=True)
+    expired_path.write_text(
+        json.dumps(
+            {
+                "updatedAt": datetime.now(timezone.utc).isoformat(),
+                "total": len(combined),
+                "expiredJobs": combined,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    print(f"Detected {len(newly_expired)} newly expired jobs (tracking {len(combined)} total, cap {max_entries}).")
+    return combined
 
 
 def export_to_json(jobs: list[dict[str, Any]], output_path: Path, excel_filename: str = "") -> None:
@@ -1356,12 +1477,23 @@ def main() -> None:
         excel_filename = f"waikato_jobs_{stamp}.xlsx"
         excel_path = docs_dir / excel_filename
         json_path = docs_dir / "jobs.json"
+        expired_path = docs_dir / "expired_jobs.json"
         html_path = docs_dir / "index.html"
-        export_to_excel(jobs, descriptions, excel_path, providers=providers)
+
+        expired_jobs = update_expired_jobs(
+            current_jobs=jobs,
+            prev_jobs_path=json_path,
+            expired_path=expired_path,
+            updated_nz=updated_nz,
+            max_entries=100,
+        )
+
+        export_to_excel(jobs, descriptions, excel_path, providers=providers, expired_jobs=expired_jobs)
         export_to_json(jobs, json_path, excel_filename=excel_filename)
         export_to_html(jobs, html_path, excel_filename=excel_filename, updated_nz=updated_nz)
         print(f"Saved Excel file to: {excel_path}")
         print(f"Saved JSON file to: {json_path}")
+        print(f"Saved expired jobs to: {expired_path}")
         print(f"Saved static HTML to: {html_path}")
     else:
         excel_path = Path(args.output).resolve()
