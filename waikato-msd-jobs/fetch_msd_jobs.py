@@ -1457,15 +1457,39 @@ def main() -> None:
     fetched_count = sum(1 for v in descriptions.values() if v)
     print(f"Fetched {fetched_count}/{len(jobs)} position descriptions.")
 
+    site_dir_arg = args.site_dir or ("docs" if args.docs else "")
+    cache_path = (Path(site_dir_arg).resolve() / "providers_cache.json") if site_dir_arg else None
+
     providers: list[dict[str, Any]] = []
     try:
         print("Fetching Waikato Job Training providers from Family Services Directory...")
         providers = fetch_waikato_job_training_providers()
         print(f"Fetched {len(providers)} Waikato Job Training providers.")
+        if providers and cache_path is not None:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cache_path.write_text(
+                json.dumps(
+                    {
+                        "updatedAt": datetime.now(timezone.utc).isoformat(),
+                        "total": len(providers),
+                        "providers": providers,
+                    },
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            print(f"Updated provider cache: {cache_path}")
     except Exception as exc:
-        print(f"Warning: could not fetch Job Training providers ({exc}); continuing with jobs only.")
+        print(f"Warning: could not fetch Job Training providers ({exc}).")
 
-    site_dir_arg = args.site_dir or ("docs" if args.docs else "")
+    if not providers and cache_path is not None and cache_path.exists():
+        try:
+            cached = json.loads(cache_path.read_text(encoding="utf-8"))
+            providers = cached.get("providers") or []
+            print(f"Loaded {len(providers)} Waikato Job Training providers from cache ({cache_path.name}).")
+        except Exception as exc:
+            print(f"Warning: could not read provider cache ({exc}).")
+
     if site_dir_arg:
         docs_dir = Path(site_dir_arg).resolve()
         docs_dir.mkdir(parents=True, exist_ok=True)
