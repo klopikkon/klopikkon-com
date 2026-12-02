@@ -1,7 +1,161 @@
 {
-  "updatedAt": "2026-12-01T20:26:29.691242+00:00",
-  "total": 12,
+  "updatedAt": "2026-12-02T19:55:55.873069+00:00",
+  "total": 26,
   "expiredJobs": [
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30073321",
+      "title": "Strawberry Pickers / General Orchard Hand",
+      "districts": "Franklin District, Waikato District",
+      "suburbs": "Tuakau",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073321"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30073548",
+      "title": "Front of House Wait Staff",
+      "districts": "Hamilton City",
+      "suburbs": "Hamilton Central",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073548"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30076085",
+      "title": "Retail Assistant - Gift & Variety Store",
+      "districts": "Hamilton City",
+      "suburbs": "Hamilton Central",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076085"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30073654",
+      "title": "Tyre Fitter",
+      "districts": "Hamilton City",
+      "suburbs": "Avalon (Hamilton City)",
+      "category": "Building & Trades",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073654"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30076159",
+      "title": "Cleaner",
+      "districts": "Hamilton City",
+      "suburbs": "Nawton",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$25.28 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076159"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30075959",
+      "title": "tyre technician",
+      "districts": "Hamilton City",
+      "suburbs": "Frankton (Hamilton City)",
+      "category": "Building & Trades",
+      "pay": "$24.00 - $32.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075959"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30074742",
+      "title": "Yard Team Member",
+      "districts": "Hamilton City",
+      "suburbs": "Te Rapa",
+      "category": "Manufacturing & Processing",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074742"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30074246",
+      "title": "Duty Manager- 6 Month Fixed",
+      "districts": "Waikato District",
+      "suburbs": "Horsham Downs",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$25.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074246"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30075467",
+      "title": "class 5 truck driver and trailer ( wood chip)",
+      "districts": "South Waikato District",
+      "suburbs": "Tokoroa",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075467"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30075133",
+      "title": "Farm Assistant",
+      "districts": "Hauraki District",
+      "suburbs": "Waitakaruru",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$26.00 - $32.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075133"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30075007",
+      "title": "Fast Food Cook",
+      "districts": "Waipa District",
+      "suburbs": "Cambridge",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$28.00 - $33.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075007"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30074999",
+      "title": "General Labourer/Yard Person - Part time",
+      "districts": "Waikato District",
+      "suburbs": "Raglan",
+      "category": "Building & Trades",
+      "pay": "$25.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074999"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30074854",
+      "title": "electrical apprentice",
+      "districts": "South Waikato District",
+      "suburbs": "Arapuni",
+      "category": "Building & Trades",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074854"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-03",
+      "vacancyId": "30074598",
+      "title": "Dairy Farm Assistant",
+      "districts": "Taupo District, South Waikato District",
+      "suburbs": "Tirohanga (Taupo District)",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$25.00 - $35.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074598"
+    },
     {
       "day": "Wednesday",
       "expiredDate": "2026-12-02",
