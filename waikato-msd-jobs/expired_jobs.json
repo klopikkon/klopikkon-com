@@ -1,7 +1,84 @@
 {
-  "updatedAt": "2026-12-02T19:55:55.873069+00:00",
-  "total": 26,
+  "updatedAt": "2026-12-03T19:55:58.283683+00:00",
+  "total": 33,
   "expiredJobs": [
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-04",
+      "vacancyId": "30072727",
+      "title": "Retail Duty Manager",
+      "districts": "Hamilton City",
+      "suburbs": "Te Rapa Park",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30072727"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-04",
+      "vacancyId": "30075065",
+      "title": "Dairy Farm Assistant",
+      "districts": "South Waikato District",
+      "suburbs": "Put\u0101ruru",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$52,000.00 (Annual Salary)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075065"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-04",
+      "vacancyId": "30075112",
+      "title": "Experienced Waiter (Taupo)",
+      "districts": "Taupo District",
+      "suburbs": "Taup\u014d",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$24.00 - $30.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075112"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-04",
+      "vacancyId": "30075113",
+      "title": "Experienced Kitchenhand (Taupo)",
+      "districts": "Taupo District",
+      "suburbs": "Taup\u014d",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$24.00 - $30.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075113"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-04",
+      "vacancyId": "30075116",
+      "title": "Duty Manager",
+      "districts": "South Waikato District",
+      "suburbs": "Put\u0101ruru",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$26.00 - $30.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075116"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-04",
+      "vacancyId": "30075027",
+      "title": "Fisheries Deckhand",
+      "districts": "Thames-Coromandel District",
+      "suburbs": "Whitianga",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$29.50 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075027"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-04",
+      "vacancyId": "30071761",
+      "title": "Food Prep/Kitchen Hand",
+      "districts": "Thames-Coromandel District",
+      "suburbs": "Tairua",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$24.50 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30071761"
+    },
     {
       "day": "Thursday",
       "expiredDate": "2026-12-03",
