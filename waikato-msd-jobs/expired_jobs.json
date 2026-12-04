@@ -1,7 +1,73 @@
 {
-  "updatedAt": "2026-12-03T19:55:58.283683+00:00",
-  "total": 33,
+  "updatedAt": "2026-12-04T19:55:54.940472+00:00",
+  "total": 38,
   "expiredJobs": [
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-05",
+      "vacancyId": "30074744",
+      "title": "Fast Food Cook - Fish and Chips",
+      "districts": "Waikato District",
+      "suburbs": "Huntly",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$24.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074744"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-05",
+      "vacancyId": "30076299",
+      "title": "Cafe Worker",
+      "districts": "Hamilton City",
+      "suburbs": "Te Rapa",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076299"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-05",
+      "vacancyId": "30076283",
+      "title": "Rural Courier Driver",
+      "districts": "Hamilton City",
+      "suburbs": "Baverstock",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "$25.00 - $27.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076283"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-05",
+      "vacancyId": "30076047",
+      "title": "Retail Sales Assistant",
+      "districts": "Hamilton City",
+      "suburbs": "Nawton",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$24.00 - $26.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076047"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-05",
+      "vacancyId": "30075462",
+      "title": "Multi Domestic kitchen and cleaning",
+      "districts": "South Waikato District",
+      "suburbs": "Tokoroa",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$24.09 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075462"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-05",
+      "vacancyId": "30074673",
+      "title": "Junior Gardener/Landscaper",
+      "districts": "Taupo District",
+      "suburbs": "",
+      "category": "Building & Trades",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074673"
+    },
     {
       "day": "Friday",
       "expiredDate": "2026-12-04",
@@ -243,17 +309,6 @@
       "category": "Building & Trades",
       "pay": "To be discussed",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075930"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30075953",
-      "title": "Medical Receptionist",
-      "districts": "Hamilton City",
-      "suburbs": "Hamilton Central",
-      "category": "Business Admin & Office",
-      "pay": "$27.00 - $28.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075953"
     },
     {
       "day": "Wednesday",
