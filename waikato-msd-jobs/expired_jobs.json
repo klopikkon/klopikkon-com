@@ -1,7 +1,18 @@
 {
-  "updatedAt": "2026-12-05T19:55:56.540690+00:00",
-  "total": 38,
+  "updatedAt": "2026-12-06T19:55:52.401035+00:00",
+  "total": 39,
   "expiredJobs": [
+    {
+      "day": "Monday",
+      "expiredDate": "2026-12-07",
+      "vacancyId": "30075224",
+      "title": "Casual Bar/retail staff",
+      "districts": "Waikato District",
+      "suburbs": "Horsham Downs",
+      "category": "Business Admin & Office",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075224"
+    },
     {
       "day": "Saturday",
       "expiredDate": "2026-12-05",
