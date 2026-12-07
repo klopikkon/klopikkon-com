@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>💧 Red Mud + Biosolids Biochar PRB Cassette — Recycled Builds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0b1120; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background: #111827; border: 1px solid #1e293b; border-radius: 1rem; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col p-4 gap-4 max-w-[1500px] mx-auto">
+
+  <!-- Header -->
+  <header class="card px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-2xl">💧</div>
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-lg font-extrabold text-white tracking-tight">Red Mud + Biosolids Biochar PRB Cassette</h1>
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">PASSIVE WATER TREATMENT</span>
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ZERO ELECTRICITY</span>
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">90–100% WASTE-DERIVED</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-0.5">Modular Permeable Reactive Barrier (PRB) cassette pairing Australian alumina red mud &amp; pyrolyzed biosolids biochar for AMD, landfill leachate &amp; agricultural runoff.</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <a href="prb_cassette_3d.html" class="px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">🧊 Launch 3D Interactive Visualizer</a>
+      <a href="/" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">← klopikkon.com</a>
+    </div>
+  </header>
+
+  <!-- KPI Strip -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="card p-4 border-emerald-500/30">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">10-Year TOTEX Savings</div>
+      <div class="text-2xl font-black text-emerald-400 mt-1">75–85%</div>
+      <div class="text-[11px] text-slate-400 mt-0.5">$95k–$170k vs $1.03M–$2.35M active lime</div>
+    </div>
+    <div class="card p-4 border-cyan-500/30">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">Cassette Hardware</div>
+      <div class="text-2xl font-black text-cyan-300 mt-1">$5.5k–$7.5k</div>
+      <div class="text-[11px] text-slate-400 mt-0.5">COGS $1,935–$3,000 (~55–65% GM)</div>
+    </div>
+    <div class="card p-4 border-violet-500/30">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">Media-as-a-Service</div>
+      <div class="text-2xl font-black text-violet-300 mt-1">$2.3k–$3.5k/yr</div>
+      <div class="text-[11px] text-slate-400 mt-0.5">Per cassette · ~55–60% gross margin</div>
+    </div>
+    <div class="card p-4 border-amber-500/30">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">Chassis Spec</div>
+      <div class="text-2xl font-black text-amber-300 mt-1">1200×600×600</div>
+      <div class="text-[11px] text-slate-400 mt-0.5">mm HDPE · 350–450 kg dry · 15–25+ yr life</div>
+    </div>
+  </section>
+
+  <!-- Visuals: Video + 3D Viewer Launcher -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div class="lg:col-span-7 card p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-extrabold text-white">🎬 3D Cutaway Animation</h2>
+          <p class="text-[11px] text-slate-400">Modular HDPE cassette flow path, 3 removable mesh zones &amp; internal treatment sequence</p>
+        </div>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">MP4 RENDER</span>
+      </div>
+      <div class="aspect-video bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+        <video controls playsinline class="w-full h-full object-cover">
+          <source src="assets/prb_cassette_cutaway.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 card p-5 flex flex-col justify-between gap-4 border-cyan-500/30">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-extrabold text-white">🧊 Interactive Three.js (r164) Visualizer</h2>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">LIVE 3D</span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Single-file interactive 3D engineering model (<code class="text-cyan-300">prb_cassette_3d.html</code>) built for live inspection and client demos.
+        </p>
+        <ul class="space-y-2 text-xs text-slate-300">
+          <li class="flex items-center gap-2"><span class="text-cyan-400">▸</span> <strong>Cutaway Mode:</strong> Inspect all 3 removable internal mesh baskets &amp; flow arrows</li>
+          <li class="flex items-center gap-2"><span class="text-cyan-400">▸</span> <strong>Exploded View:</strong> Lift out HDPE lid, Zone 1/2/3 baskets, EPDM gaskets &amp; piezometers</li>
+          <li class="flex items-center gap-2"><span class="text-cyan-400">▸</span> <strong>Flash-Flood Mode:</strong> Simulate storm surge routing over the moulded overflow weir</li>
+          <li class="flex items-center gap-2"><span class="text-cyan-400">▸</span> <strong>Sludge-Clog Mode:</strong> Visualise iron floc buildup &amp; zero-tech piezometer head differential</li>
+        </ul>
+      </div>
+      <a href="prb_cassette_3d.html" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-center text-xs font-black tracking-wide transition">
+        🚀 Open Interactive 3D Visualizer Fullscreen
+      </a>
+    </div>
+  </section>
+
+  <!-- 1. Core Concept & Engineering Fixes -->
+  <section class="card p-5 space-y-4">
+    <div>
+      <h2 class="text-base font-extrabold text-white">1. Core Concept &amp; Solving the 3 Fatal Flaws</h2>
+      <p class="text-xs text-slate-400">Closing the loop between two problematic Australian waste streams — hyper-alkaline alumina red mud and pyrolyzed biosolids biochar — to passively treat AMD, landfill leachate, and agricultural runoff with zero power.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-1.5">
+        <div class="font-extrabold text-amber-300">🧱 Flaw 1: Hydraulic Blinding</div>
+        <p class="text-slate-300 leading-relaxed">Pelletize reactive media into porous <strong>10–25 mm granules</strong> instead of solid blocks so iron hydroxide sludge ("yellow boy") cannot seal the barrier shut.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950 border border-rose-500/30 space-y-1.5">
+        <div class="font-extrabold text-rose-300">🧪 Flaw 2: Caustic Shock</div>
+        <p class="text-slate-300 leading-relaxed">Pre-condition raw red mud via <strong>CO₂ carbonation or seawater washing</strong> to drop pH from ~12 down to a safe, stream-compatible <strong>8.5–9.0</strong>.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-1.5">
+        <div class="font-extrabold text-emerald-300">🔥 Flaw 3: PFAS Compliance</div>
+        <p class="text-slate-300 leading-relaxed">Pyrolyze biosolids at <strong>&gt;650–700 °C</strong> to thermally destroy <strong>&gt;99% of legacy PFAS</strong> prior to deployment as an adsorbent polisher.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Hardware & 3 Removable Internal Mesh Zones -->
+  <section class="card p-5 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="text-base font-extrabold text-white">2. Modular Hardware &amp; 3-Zone Removable Architecture</h2>
+        <p class="text-xs text-slate-400">1200 × 600 × 600 mm recycled HDPE cassette (~350–450 kg dry, ~600 kg wet) · Interlocking EPDM side gaskets · Top lifting eyes (5t excavator / Hiab) · Moulded flash-flood overflow weir · Clear piezometer standpipes as zero-tech clog indicators.</p>
+      </div>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">15–25+ YR HDPE CHASSIS</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="p-4 rounded-xl bg-slate-950 border border-sky-500/40 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-sky-300">Zone 1 — Pre-Filter</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">Swap: 6–12 mo</span>
+        </div>
+        <div class="text-[11px] font-semibold text-white">25–40 mm Crushed Recycled Glass or RCA</div>
+        <p class="text-slate-400 leading-relaxed">Traps coarse silt and initial iron floc before water reaches reactive pellets. Lift out, wash, and reuse glass indefinitely; dewatered iron sludge goes to cement kilns, pigment, or mine backfill.</p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-950 border border-orange-500/40 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-orange-300">Zone 2 — Alkaline Engine</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-500/15 text-orange-300">Swap: 2–5 yr</span>
+        </div>
+        <div class="text-[11px] font-semibold text-white">10–15 mm Carbonated Red Mud Pellets (GGBFS / Fly Ash Binder)</div>
+        <p class="text-slate-400 leading-relaxed">Raises pH from <strong>2.5 → 7.0+</strong> and precipitates/locks heavy metals &amp; phosphorus. End-of-life: crush &amp; permanently encapsulate into geopolymer mine backfill/concrete (or soil amendment if P-only).</p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-950 border border-violet-500/40 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-violet-300">Zone 3 — Carbon Polisher</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-violet-500/15 text-violet-300">Swap: 3–7 yr</span>
+        </div>
+        <div class="text-[11px] font-semibold text-white">5–10 mm Pyrolyzed Biosolids Biochar Pellets</div>
+        <p class="text-slate-400 leading-relaxed">Adsorbs PFAS and trace organics. Physically isolated from Zones 1 &amp; 2 to prevent PFAS cross-contamination. EoL: return to <strong>700 °C+ pyrolyzer</strong> (destroys PFAS &amp; regenerates carbon) or <strong>1,450 °C cement kiln</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Deployment, 3-Stage Test Path & Australian Market -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="card p-5 space-y-3">
+      <h2 class="text-base font-extrabold text-white">3. Deployment &amp; 3-Stage Validation Path</h2>
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="font-bold text-cyan-300">Modular Field Layouts</div>
+          <p class="text-slate-300 mt-0.5">Deployed in multiples — <strong>parallel banks</strong>, <strong>funnel-and-gate</strong>, or <strong>stepped cascades</strong> — inside feeder drains and tributaries rather than main rivers.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <div class="font-bold text-emerald-300">De-Risked 3-Stage Test Path</div>
+          <div class="flex items-start gap-2 text-slate-300"><span class="font-bold text-white shrink-0">Stage 1 ($300–$500):</span> Benchtop PVC column rig for hydraulic conductivity &amp; pH/metal breakthrough curves.</div>
+          <div class="flex items-start gap-2 text-slate-300"><span class="font-bold text-white shrink-0">Stage 2 ($5k–$10k):</span> Single-cassette side-stream field trial with piezometer &amp; water quality logging.</div>
+          <div class="flex items-start gap-2 text-slate-300"><span class="font-bold text-white shrink-0">Stage 3 (Commercial):</span> Full parallel bank deployment following ASLP leaching approval.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-5 space-y-3">
+      <h2 class="text-base font-extrabold text-white">4. Australian Geography &amp; Addressable Market</h2>
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-slate-950 border border-emerald-500/30">
+          <div class="font-bold text-emerald-300">Tier-1 Immediate Hubs (Red Mud Co-Location)</div>
+          <p class="text-slate-300 mt-0.5"><strong>Central QLD:</strong> Gladstone alumina refineries → Mount Morgan &amp; Bowen Basin AMD.<br /><strong>WA South-West:</strong> Kwinana / Pinjarra refineries → Peel-Harvey phosphorus &amp; Collie AMD.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-amber-500/30">
+          <div class="font-bold text-amber-300">East Coast Adaptation (VIC / NSW / TAS)</div>
+          <p class="text-slate-300 mt-0.5">Swap Zone 2 red mud for <strong>local steel slag or RCA</strong> to eliminate interstate freight while preserving the exact same modular HDPE cassette &amp; biochar polisher.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="font-bold text-sky-300">Addressable Site Pipeline</div>
+          <p class="text-slate-300 mt-0.5">~150–300 complex abandoned mines · 400–800 regional landfills · 100–200 mines in closure · coastal acid sulfate soil (ASS) drains.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Commercial Drivers & Unit Economics -->
+  <section class="card p-5 space-y-3 border-emerald-500/30">
+    <h2 class="text-base font-extrabold text-white">5. Commercial Drivers &amp; Unit Economics (AUD)</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+        <div class="font-extrabold text-emerald-300">Hardware Unit Economics</div>
+        <div class="text-slate-300">Landed COGS: <strong>~$1,935–$3,000</strong> / cassette</div>
+        <div class="text-slate-300">Target Sale Price: <strong>$5,500–$7,500</strong> / cassette</div>
+        <div class="text-emerald-400 font-bold">Gross Margin: ~55–65%</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+        <div class="font-extrabold text-violet-300">Recurring Media-as-a-Service</div>
+        <div class="text-slate-300">Annual Contract: <strong>$2,300–$3,500</strong> / cassette / yr</div>
+        <div class="text-slate-300">Includes scheduled Zone 1–3 basket swaps &amp; compliance checks</div>
+        <div class="text-violet-400 font-bold">Gross Margin: ~55–60%</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+        <div class="font-extrabold text-amber-300">Buyer Pitch &amp; Policy Tailwinds</div>
+        <p class="text-slate-300 leading-relaxed">Escape rising state landfill levies (<strong>$135–$296+/t</strong>), replace expensive virgin GAC (<strong>$3k–$5.5k/t</strong>) &amp; lime, and win mandatory government sustainable procurement tenders (<strong>ESP Policy / Recycled First</strong>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Benchtop PVC Column Rig BOM & Test Protocol -->
+  <section class="card p-5 space-y-4 border-sky-500/30">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="text-base font-extrabold text-white">6. Benchtop PVC Column Rig BOM &amp; Test Protocol ($335–$505 AUD)</h2>
+        <p class="text-xs text-slate-400">1:1 flow-path length replica (600 mm total bed depth) inside a DN100 (100 mm ID) column. Pellet sizes scaled to satisfy D<sub>pipe</sub>/d<sub>pellet</sub> ≥ 8 and prevent wall-channeling.</p>
+      </div>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">STAGE 1 VALIDATION</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs border-collapse">
+        <thead>
+          <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+            <th class="py-2 pr-3">Category</th>
+            <th class="py-2 pr-3">Item / Parameter</th>
+            <th class="py-2 pr-3">Specification / Target</th>
+            <th class="py-2">Est. Cost (AUD) / Pass-Fail Metric</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 text-slate-300">
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-white">Column Hardware</td>
+            <td class="py-2.5 pr-3">3× Modular Column Spools</td>
+            <td class="py-2.5 pr-3">DN100 (100 mm ID) Clear or DWV PVC, 3× 200–250 mm lengths, barrel unions &amp; 2 mm SS mesh screens</td>
+            <td class="py-2.5 font-semibold text-emerald-300">$95 – $140</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-white">Piezometer &amp; Sampling</td>
+            <td class="py-2.5 pr-3">4× Tapping Ports + Clear Tubing</td>
+            <td class="py-2.5 pr-3">6 mm barbed fittings at Inlet, Zone 1/2, Zone 2/3 &amp; Outlet on vertical ruler board</td>
+            <td class="py-2.5 font-semibold text-emerald-300">$30 – $45</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-white">Flow Control</td>
+            <td class="py-2.5 pr-3">12V Peristaltic / Submersible Pump</td>
+            <td class="py-2.5 pr-3">Adjustable 0.1–0.5 L/min + ball valve; 50 L HDPE feed drum + 50 L catch drum</td>
+            <td class="py-2.5 font-semibold text-emerald-300">$85 – $130</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-sky-300">Zone 1 Media (150 mm)</td>
+            <td class="py-2.5 pr-3">Crushed Recycled Glass / RCA</td>
+            <td class="py-2.5 pr-3">1.6 kg (8–12 mm fraction; ~1.18 L volume)</td>
+            <td class="py-2.5 font-semibold text-emerald-300">$10 (local MRF / quarry)</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-orange-300">Zone 2 Media (250 mm)</td>
+            <td class="py-2.5 pr-3">Carbonated Red Mud Pellets</td>
+            <td class="py-2.5 pr-3">2.2 kg (6–10 mm pellets; ~1.96 L; 90% carbonated red mud + 10% GGBFS slag binder)</td>
+            <td class="py-2.5 font-semibold text-emerald-300">$40 – $60 (lab/binder prep)</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-violet-300">Zone 3 Media (200 mm)</td>
+            <td class="py-2.5 pr-3">Pyrolyzed Biosolids Biochar</td>
+            <td class="py-2.5 pr-3">0.9 kg (4–6 mm pellets; ~1.57 L; &gt;650 °C pyrolyzed)</td>
+            <td class="py-2.5 font-semibold text-emerald-300">$30 – $50 (utility sample)</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-white">Synthetic Feed Recipe</td>
+            <td class="py-2.5 pr-3">Lab-Simulated AMD + Organics</td>
+            <td class="py-2.5 pr-3">Tap water + H₂SO₄ to pH 2.5; spiked with FeSO₄ (100 mg/L Fe), Al₂(SO₄)₃ (30 mg/L Al), CuSO₄ (10 mg/L Cu), ZnSO₄ (20 mg/L Zn). Use methylene blue / humic acid as safe benchtop PFAS proxy before NATA trials.</td>
+            <td class="py-2.5 font-semibold text-emerald-300">$45 – $70 (reagents + pH/EC meter)</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-cyan-300">Operating Flow &amp; EBCT</td>
+            <td class="py-2.5 pr-3">Empty-Bed Contact Time</td>
+            <td class="py-2.5 pr-3">20 min EBCT across 4.71 L total bed volume → <strong>0.235 L/min (14.1 L/hr)</strong> continuous run for 14–28 days</td>
+            <td class="py-2.5 font-extrabold text-cyan-300">Total Rig: ~$335 – $505 AUD</td>
+          </tr>
+          <tr class="bg-emerald-500/5">
+            <td class="py-2.5 pr-3 font-bold text-emerald-300">Pass / Fail: pH</td>
+            <td class="py-2.5 pr-3">Outlet pH (Zone 2 &amp; 3)</td>
+            <td class="py-2.5 pr-3">Handheld meter daily</td>
+            <td class="py-2.5 text-emerald-300 font-bold">PASS: pH 6.5–8.5 for &gt;1,000 bed volumes (~14 days)</td>
+          </tr>
+          <tr class="bg-emerald-500/5">
+            <td class="py-2.5 pr-3 font-bold text-emerald-300">Pass / Fail: Metals</td>
+            <td class="py-2.5 pr-3">Fe, Al, Cu, Zn Removal</td>
+            <td class="py-2.5 pr-3">ICP-OES lab grab sample (Day 1, 7, 14)</td>
+            <td class="py-2.5 text-emerald-300 font-bold">PASS: &gt;95% Fe/Al, &gt;90% Cu/Zn; zero secondary Al/As/V leaching</td>
+          </tr>
+          <tr class="bg-emerald-500/5">
+            <td class="py-2.5 pr-3 font-bold text-emerald-300">Pass / Fail: Hydraulics</td>
+            <td class="py-2.5 pr-3">Head-Loss (Piezometer Δh)</td>
+            <td class="py-2.5 pr-3">Measure Δh between Inlet and Outlet</td>
+            <td class="py-2.5 text-emerald-300 font-bold">PASS: Δh &lt; 100 mm at Day 14; &gt;85% wet crush integrity (no slaking)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. Hydraulic Sizing & Interactive Bank Calculator -->
+  <section class="card p-5 space-y-4 border-cyan-500/30">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="text-base font-extrabold text-white">7. Hydraulic Sizing &amp; Interactive Bank Calculator</h2>
+        <p class="text-xs text-slate-400">Standard 1200 × 600 × 600 mm cassette = 432 L gross / <strong>365 L effective media volume</strong>. Formula: <code>N_parallel = ceil((Q_drain / Q_cassette) × 1.25)</code> · <code>N_total = N_parallel × N_series</code>.</p>
+      </div>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">LIVE SIZING TOOL</span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Reference Table -->
+      <div class="lg:col-span-7 overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+              <th class="py-2 pr-3">Influent Water Profile</th>
+              <th class="py-2 pr-3">Target EBCT</th>
+              <th class="py-2 pr-3">L/min / Cassette</th>
+              <th class="py-2 pr-3">kL/day / Cassette</th>
+              <th class="py-2">Series Banks (N<sub>series</sub>)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70 text-slate-300">
+            <tr>
+              <td class="py-2.5 pr-3 font-bold text-emerald-300">Mild Leachate / Ag Runoff (pH 4.5–6.5)</td>
+              <td class="py-2.5 pr-3">15 min</td>
+              <td class="py-2.5 pr-3">24.3 L/min</td>
+              <td class="py-2.5 pr-3 font-bold text-white">35.0 kL/day</td>
+              <td class="py-2.5">1 bank</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-bold text-amber-300">Standard AMD / Landfill Seep (pH 2.5–4.4)</td>
+              <td class="py-2.5 pr-3">20 min</td>
+              <td class="py-2.5 pr-3">18.3 L/min</td>
+              <td class="py-2.5 pr-3 font-bold text-white">26.3 kL/day</td>
+              <td class="py-2.5">1–2 banks (2 if pH &lt; 3.0)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-bold text-rose-300">Severe AMD (pH 1.8–2.4, high Fe/Al)</td>
+              <td class="py-2.5 pr-3">30 min</td>
+              <td class="py-2.5 pr-3">12.2 L/min</td>
+              <td class="py-2.5 pr-3 font-bold text-white">17.5 kL/day</td>
+              <td class="py-2.5">2 stepped banks (5–15 m apart)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Calculator -->
+      <div class="lg:col-span-5 p-4 rounded-xl bg-slate-950 border border-cyan-500/40 space-y-3">
+        <div class="text-xs font-extrabold text-cyan-300">⚡ Quick Bank Sizer</div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div>
+            <label class="text-[11px] font-bold text-slate-400">Drain Flow (kL/day)</label>
+            <input id="calcFlow" type="number" min="1" step="1" value="80" oninput="calcBank()" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-bold" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-400">Influent Profile</label>
+            <select id="calcProfile" onchange="calcBank()" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+              <option value="35.0|1">Mild (pH 4.5–6.5)</option>
+              <option value="26.3|1">Standard AMD (pH 3.0–4.4)</option>
+              <option value="26.3|2" selected>Standard AMD (pH 2.5–2.9)</option>
+              <option value="17.5|2">Severe AMD (pH 1.8–2.4)</option>
+            </select>
+          </div>
+        </div>
+        <div id="calcResult" class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800 text-xs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Australian Regulatory & ASLP Pathway -->
+  <section class="card p-5 space-y-4 border-amber-500/30">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="text-base font-extrabold text-white">8. Australian Regulatory &amp; ASLP Pathway (QLD, WA, VIC)</h2>
+        <p class="text-xs text-slate-400">All three states require NATA-accredited <strong>AS 4439.3:2019</strong> bottle leaching data — specifically using <strong>centrifugation</strong> rather than glass-fibre pressure filtration for PFAS leachates (glass-fibre filters retain long-chain PFAS and skew results).</p>
+      </div>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">PFAS NEMP 3.1 + AS 4439.3</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs border-collapse">
+        <thead>
+          <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+            <th class="py-2 pr-3">Jurisdiction</th>
+            <th class="py-2 pr-3">Regulator &amp; Framework</th>
+            <th class="py-2 pr-3">Key Hurdle</th>
+            <th class="py-2 pr-3">Mandatory Testing &amp; Thresholds</th>
+            <th class="py-2">Fastest Pilot Pathway</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 text-slate-300">
+          <tr>
+            <td class="py-2.5 pr-3 font-extrabold text-amber-300">Queensland (QLD)</td>
+            <td class="py-2.5 pr-3">DETSI (Waste Reduction &amp; Recycling Act 2011)</td>
+            <td class="py-2.5 pr-3">EoW Code for Biochar (EOWC010002177) covers soil/land, not in-stream filtration. Red mud needs specific EoW approval.</td>
+            <td class="py-2.5 pr-3">AS 4439.3:2019 + TCLP; quarterly PFAS (or per 120 dry t); PFAS NEMP 3.1 (PFOS 8 ng/L, PFHxS 30 ng/L, PFOA 200 ng/L).</td>
+            <td class="py-2.5 text-emerald-300 font-semibold">Site-specific Approval of a Resource or side-stream R&amp;D trial on state-managed abandoned mine.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-extrabold text-cyan-300">Western Australia (WA)</td>
+            <td class="py-2.5 pr-3">DWER (WDM Framework &amp; EP Act 1986) + WA Health</td>
+            <td class="py-2.5 pr-3">Biosolids must meet P1C1 unrestricted grade; red mud must prove zero caustic / Al / As / V leaching.</td>
+            <td class="py-2.5 pr-3">AS 4439.3:2019 (DI water &amp; acidic leachates) + PFAS NEMP 3.1 ecological limits + WA Landfill Classification.</td>
+            <td class="py-2.5 text-emerald-300 font-semibold">Off-stream bunded pilot under DWER R&amp;D / Works Approval exemption with Catchment Council or Water Corp.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-extrabold text-violet-300">Victoria (VIC)</td>
+            <td class="py-2.5 pr-3">EPA Victoria (EP Act 2017 — GED)</td>
+            <td class="py-2.5 pr-3">No local alumina refineries (swap Zone 2 to steel slag / RCA). Strict Pub 1828.2 Fill Material / Priority Waste limits.</td>
+            <td class="py-2.5 pr-3">AS 4439.3:2019 NATA; VIC Fill Material upper limits (PFOS ≤ 0.002, PFOA ≤ 0.001, PFHxS ≤ 0.001, As ≤ 20, Cu ≤ 100, Zn ≤ 200 mg/kg).</td>
+            <td class="py-2.5 text-emerald-300 font-semibold">EPA Victoria Research, Development &amp; Demonstration (RD&amp;D) Permit on a council landfill leachate drain.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 9. Target Pilot Partners & Cold-Outreach Pitch -->
+  <section class="card p-5 space-y-4 border-emerald-500/30">
+    <div>
+      <h2 class="text-base font-extrabold text-white">9. Target Pilot Partners &amp; Cold-Outreach Pitch</h2>
+      <p class="text-xs text-slate-400">5 high-fit Australian regional councils, water utilities, and mine remediation agencies matched to local feedstock hubs.</p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs border-collapse">
+        <thead>
+          <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+            <th class="py-2 pr-3">#</th>
+            <th class="py-2 pr-3">Target Organisation</th>
+            <th class="py-2 pr-3">Region &amp; Feedstock Match</th>
+            <th class="py-2">Specific Pain Point</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70 text-slate-300">
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-slate-400">1</td>
+            <td class="py-2.5 pr-3 font-extrabold text-white">QLD Dept. of Resources — Abandoned Mine Lands (Mount Morgan)</td>
+            <td class="py-2.5 pr-3 text-amber-300 font-semibold">Central QLD (Gladstone Red Mud + SEQ Biochar)</td>
+            <td class="py-2.5">Chronic multi-million-dollar AMD liability ~100 km from Gladstone refineries; seeking low-OpEx passive supplement to active lime dosing.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-slate-400">2</td>
+            <td class="py-2.5 pr-3 font-extrabold text-white">Logan Water (Logan City Council)</td>
+            <td class="py-2.5 pr-3 text-amber-300 font-semibold">South-East QLD (Local Biosolids Biochar)</td>
+            <td class="py-2.5">Operates Australia's first commercial biosolids gasification/pyrolysis plant (Loganholme WWTP); needs high-value commercial off-take for PFAS-free biochar.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-slate-400">3</td>
+            <td class="py-2.5 pr-3 font-extrabold text-white">Peel-Harvey Catchment Council (PHCC) / Shire of Murray</td>
+            <td class="py-2.5 pr-3 text-cyan-300 font-semibold">WA South-West (Alcoa Pinjarra Red Mud + Perth Biochar)</td>
+            <td class="py-2.5">Severe agricultural phosphorus runoff causing toxic algal blooms in Peel-Harvey Estuary — directly adjacent to Alcoa's Pinjarra refinery.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-slate-400">4</td>
+            <td class="py-2.5 pr-3 font-extrabold text-white">Water Corporation WA / Collie Coal Basin Rehab (DWER)</td>
+            <td class="py-2.5 pr-3 text-cyan-300 font-semibold">WA South-West (Worsley/Pinjarra Red Mud + Water Corp Biosolids)</td>
+            <td class="py-2.5">Acidic pit-lake and drainage seeps across the transitioning Collie coal basin paired with metro biosolids management pressures.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-slate-400">5</td>
+            <td class="py-2.5 pr-3 font-extrabold text-white">Wollongong City Council / Gippsland Water</td>
+            <td class="py-2.5 pr-3 text-violet-300 font-semibold">VIC / NSW (Local Steel Slag / RCA + Biosolids Biochar)</td>
+            <td class="py-2.5">Legacy unlined regional landfills with chronic PFAS/ammonia leachate drains where $1M+ RO/GAC plants are financially unviable.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Copyable Cold Outreach Pitch -->
+    <div class="p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="text-xs font-extrabold text-emerald-300">📧 1-Paragraph Cold-Outreach Pilot Pitch</div>
+        <button id="copyPitchBtn" onclick="copyPitch()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold transition">📋 Copy Pitch</button>
+      </div>
+      <p id="pitchText" class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">Subject: Zero-Power Passive Water Filtration Pilot (75–85% OpEx Reduction vs. Lime/GAC)
+
+Hi [Name], we're developing a modular, drop-in Permeable Reactive Barrier (PRB) cassette (1200 × 600 × 600 mm, recycled HDPE) that uses two local waste streams—carbonated alkaline industrial residue (red mud or steel slag) and pyrolyzed biosolids biochar—to passively neutralize acidic drainage, lock heavy metals/phosphorus, and adsorb PFAS with zero electricity or dosing pumps. Because the three internal mesh baskets lift out separately for servicing, spent media stays segregated for clean end-of-life recovery and cuts 10-year treatment OpEx by ~75–85% compared to active lime-dosing or virgin GAC skids. We're looking for one regional partner to host a low-risk, off-stream single-cassette slip-stream trial (5–10 L/min on a bunded pad, zero live-waterway risk) to generate NATA-accredited breakthrough and AS 4439.3 leaching data—would you be open to a 15-minute call next week to see if one of your leachate or drainage seeps fits?</p>
+    </div>
+  </section>
+
+  <script>
+    function calcBank() {
+      const flow = Math.max(1, parseFloat(document.getElementById('calcFlow').value) || 0);
+      const [qCassStr, nSeriesStr] = document.getElementById('calcProfile').value.split('|');
+      const qCass = parseFloat(qCassStr);
+      const nSeries = parseInt(nSeriesStr, 10);
+      const nParallel = Math.ceil((flow / qCass) * 1.25);
+      const nTotal = nParallel * nSeries;
+      const spanM = (nParallel * 1.2).toFixed(1);
+      const capexLow = (nTotal * 5.5).toFixed(1);
+      const capexHigh = (nTotal * 7.5).toFixed(1);
+      const maasLow = (nTotal * 2.3).toFixed(1);
+      const maasHigh = (nTotal * 3.5).toFixed(1);
+      document.getElementById('calcResult').innerHTML = `
+        <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+          <div class="text-[10px] text-slate-400">Parallel × Series</div>
+          <div class="text-sm font-black text-cyan-300">${nParallel} wide × ${nSeries} bank${nSeries > 1 ? 's' : ''}</div>
+          <div class="text-[10px] text-slate-400">Culvert span: ${spanM} m</div>
+        </div>
+        <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+          <div class="text-[10px] text-slate-400">Total Cassettes</div>
+          <div class="text-sm font-black text-emerald-400">${nTotal} cassettes</div>
+          <div class="text-[10px] text-slate-400">CapEx: $${capexLow}k–$${capexHigh}k</div>
+        </div>
+        <div class="col-span-2 p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+          <span class="text-[11px] text-slate-400">Est. Annual Media-as-a-Service</span>
+          <span class="text-xs font-black text-violet-300">$${maasLow}k – $${maasHigh}k / yr</span>
+        </div>
+      `;
+    }
+    function copyPitch() {
+      const text = document.getElementById('pitchText').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyPitchBtn');
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy Pitch'; }, 2000);
+      });
+    }
+    calcBank();
+  </script>
+</body>
+</html>

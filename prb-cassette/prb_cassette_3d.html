@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRB Cassette — Red Mud + Biosolids Biochar Passive Toxic Water Sponge</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: '#0d1117',
+            panel: 'rgba(13, 17, 23, 0.78)',
+            borderSubtle: 'rgba(148, 163, 184, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Three.js r164 Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.164.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.164.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d1117;
+      color: #e2e8f0;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+    }
+    .glass-panel {
+      background: rgba(13, 17, 23, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+    /* Custom industrial range slider */
+    input[type="range"].clog-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #f59e0b 65%, #ef4444 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].clog-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid #0d1117;
+      box-shadow: 0 0 0 2px rgba(248, 250, 252, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].clog-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].clog-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid #0d1117;
+      cursor: pointer;
+    }
+    /* 3D Projected Labels */
+    .label-3d {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 10;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="font-sans">
+
+  <!-- 3D WebGL Viewport -->
+  <div id="viewport"></div>
+
+  <!-- 3D Projected Labels Layer -->
+  <div id="labels-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+  <!-- TOP-LEFT: Minimal Industrial Title & Spec Badge -->
+  <header class="fixed top-4 left-4 z-20 max-w-sm pointer-events-auto">
+    <div class="glass-panel rounded-xl px-4 py-3">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+        <span class="text-[11px] font-mono uppercase tracking-widest text-slate-400">
+          Australian Modular PRB Cassette
+        </span>
+      </div>
+      <h1 class="text-sm sm:text-base font-semibold text-slate-100 tracking-tight leading-snug">
+        Red Mud + Biosolids Biochar
+        <span class="text-cyan-400 font-normal">Passive Water Sponge</span>
+      </h1>
+      <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400">
+        <span class="px-2 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/60">1200 × 600 × 600 mm</span>
+        <span class="px-2 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/60">Zero-Power</span>
+        <span class="px-2 py-0.5 rounded-md bg-emerald-950/60 border border-emerald-700/40 text-emerald-300">100% Waste-Derived</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOP-RIGHT: Live Telemetry Readout -->
+  <aside class="fixed top-4 right-4 z-20 w-72 sm:w-80 pointer-events-auto">
+    <div class="glass-panel rounded-xl p-3.5 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-700/50 pb-2">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-slate-400">Live Telemetry</span>
+        <span id="status-pill" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          Optimal Flow
+        </span>
+      </div>
+
+      <!-- Telemetry Grid -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <!-- pH Card -->
+        <div class="rounded-lg bg-slate-900/70 border border-slate-800/80 p-2.5">
+          <div class="text-[10px] font-mono uppercase text-slate-400">Water pH</div>
+          <div class="mt-1 flex items-baseline gap-1.5 font-mono">
+            <span class="text-xs text-amber-400">2.5</span>
+            <span class="text-slate-500 text-xs">→</span>
+            <span id="val-ph-out" class="text-base font-semibold text-cyan-300">7.2</span>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-0.5">AMD Neutralized</div>
+        </div>
+
+        <!-- Head Loss Card -->
+        <div class="rounded-lg bg-slate-900/70 border border-slate-800/80 p-2.5">
+          <div class="text-[10px] font-mono uppercase text-slate-400">Head Loss (Δh)</div>
+          <div class="mt-1 flex items-baseline gap-1 font-mono">
+            <span id="val-headloss" class="text-base font-semibold text-slate-100">15</span>
+            <span class="text-xs text-slate-400">mm</span>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Piezometer Diff.</div>
+        </div>
+
+        <!-- Heavy Metals Card -->
+        <div class="rounded-lg bg-slate-900/70 border border-slate-800/80 p-2.5">
+          <div class="text-[10px] font-mono uppercase text-slate-400">Heavy Metals</div>
+          <div class="mt-1 flex items-baseline gap-1 font-mono">
+            <span id="val-metals" class="text-base font-semibold text-teal-300">98.4%</span>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Cu, Zn, Al, Fe Locked</div>
+        </div>
+
+        <!-- PFAS Card -->
+        <div class="rounded-lg bg-slate-900/70 border border-slate-800/80 p-2.5">
+          <div class="text-[10px] font-mono uppercase text-slate-400">PFAS Adsorption</div>
+          <div class="mt-1 flex items-baseline gap-1 font-mono">
+            <span id="val-pfas" class="text-base font-semibold text-sky-300">99.1%</span>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Biochar Polisher</div>
+        </div>
+      </div>
+
+      <!-- Maintenance Alert Banner (Hidden until Δh >= 150 mm) -->
+      <div id="swap-alert" class="hidden rounded-lg bg-amber-500/15 border border-amber-500/40 px-3 py-2 flex items-center gap-2 animate-pulse-soft">
+        <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        </svg>
+        <div class="text-[11px] font-mono text-amber-200 leading-tight">
+          <strong>ZONE 1 SWAP RECOMMENDED</strong><br/>
+          <span class="text-amber-300/80 text-[10px]">Ferric sludge blinding pre-filter</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BOTTOM-LEFT: View Modes & Clog Simulation Controls -->
+  <section class="fixed bottom-4 left-4 z-20 w-[calc(100vw-2rem)] sm:w-[430px] pointer-events-auto">
+    <div class="glass-panel rounded-xl p-3.5 space-y-3">
+      <!-- Mode Buttons -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-slate-400">View & Operating Modes</span>
+          <button id="btn-labels" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
+            Labels: ON
+          </button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <button id="mode-normal" class="mode-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition text-center bg-cyan-500/20 border-cyan-400/60 text-cyan-200">
+            Normal Flow
+          </button>
+          <button id="mode-cutaway" class="mode-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition text-center bg-slate-800/70 border-slate-700/60 text-slate-300 hover:bg-slate-700/70">
+            Cutaway
+          </button>
+          <button id="mode-exploded" class="mode-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition text-center bg-slate-800/70 border-slate-700/60 text-slate-300 hover:bg-slate-700/70">
+            Exploded
+          </button>
+          <button id="mode-flood" class="mode-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition text-center bg-slate-800/70 border-slate-700/60 text-slate-300 hover:bg-slate-700/70">
+            Flash-Flood
+          </button>
+        </div>
+      </div>
+
+      <!-- Clog Simulation Slider -->
+      <div class="pt-1 border-t border-slate-700/50">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Zone 1 Sludge Clog Simulation</span>
+          <span id="clog-readout" class="font-mono text-xs font-semibold text-slate-200">0%</span>
+        </div>
+        <input id="clog-slider" type="range" min="0" max="100" value="0" class="clog-slider" />
+      </div>
+
+      <!-- Compact Zone Legend -->
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 border-t border-slate-700/50 text-[11px] text-slate-400">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-sm bg-slate-300 border border-slate-500"></span>
+          <span>Z1: Crushed Glass</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-sm bg-[#9e3d28]"></span>
+          <span>Z2: Red Mud</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-sm bg-[#16181a] border border-slate-600"></span>
+          <span>Z3: Biochar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM-RIGHT: Camera Presets -->
+  <nav class="fixed bottom-4 right-4 z-20 hidden md:block pointer-events-auto">
+    <div class="glass-panel rounded-xl p-3">
+      <div class="text-[11px] font-mono uppercase tracking-widest text-slate-400 mb-2">Camera Presets</div>
+      <div class="flex flex-col gap-1.5 w-40">
+        <button data-cam="iso" class="cam-btn px-3 py-1.5 rounded-lg text-xs font-medium text-left border bg-slate-800/70 border-slate-700/60 text-slate-200 hover:bg-slate-700/80 transition">
+          Isometric Overview
+        </button>
+        <button data-cam="side" class="cam-btn px-3 py-1.5 rounded-lg text-xs font-medium text-left border bg-slate-800/70 border-slate-700/60 text-slate-200 hover:bg-slate-700/80 transition">
+          Side Cross-Section
+        </button>
+        <button data-cam="top" class="cam-btn px-3 py-1.5 rounded-lg text-xs font-medium text-left border bg-slate-800/70 border-slate-700/60 text-slate-200 hover:bg-slate-700/80 transition">
+          Top-Down Flow
+        </button>
+        <button data-cam="piezo" class="cam-btn px-3 py-1.5 rounded-lg text-xs font-medium text-left border bg-slate-800/70 border-slate-700/60 text-slate-200 hover:bg-slate-700/80 transition">
+          Piezometer Close-Up
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Three.js Application -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // =========================================================================
+    // 1. STATE & CONFIGURATION (1 unit = 100 mm)
+    // =========================================================================
+    const state = {
+      cutaway: false,
+      exploded: false,
+      flashFlood: false,
+      clog: 0, // 0 to 1
+      showLabels: true,
+      // Smoothly animated interpolation values
+      cutawayLerp: 0,
+      explodedLerp: 0,
+      floodLerp: 0,
+    };
+
+    // Camera transition state
+    const camTransition = {
+      active: false,
+      targetPos: new THREE.Vector3(),
+      targetLook: new THREE.Vector3(),
+    };
+
+    // =========================================================================
+    // 2. SCENE, RENDERER, CAMERA & CONTROLS
+    // =========================================================================
+    const container = document.getElementById('viewport');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0d1117);
+    scene.fog = new THREE.FogExp2(0x0d1117, 0.014);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 200);
+    camera.position.set(13.5, 11.5, 18.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.BasicShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 2.8, 0);
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.minDistance = 5;
+    controls.maxDistance = 48;
+
+    // Cancel camera preset animation if user manually interacts
+    controls.addEventListener('start', () => {
+      camTransition.active = false;
+    });
+
+    // =========================================================================
+    // 3. STUDIO + INDUSTRIAL LIGHTING
+    // =========================================================================
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.75);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.8);
+    keyLight.position.set(16, 26, 18);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 1024;
+    keyLight.shadow.mapSize.height = 1024;
+    keyLight.shadow.camera.near = 2;
+    keyLight.shadow.camera.far = 70;
+    const d = 22;
+    keyLight.shadow.camera.left = -d;
+    keyLight.shadow.camera.right = d;
+    keyLight.shadow.camera.top = d;
+    keyLight.shadow.camera.bottom = -d;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.75);
+    rimLight.position.set(-18, 12, -16);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.PointLight(0xf59e0b, 0.5, 30);
+    fillLight.position.set(-10, 5, 8);
+    scene.add(fillLight);
+
+    // Subtle ground reference grid
+    const grid = new THREE.GridHelper(60, 60, 0x1e293b, 0x151c27);
+    grid.position.y = -0.82;
+    scene.add(grid);
+
+    // =========================================================================
+    // 4. PRECAST CONCRETE CULVERT & AUSTRALIAN EARTHEN CREEK BANKS
+    // =========================================================================
+    const culvertGroup = new THREE.Group();
+    scene.add(culvertGroup);
+
+    const concreteMat = new THREE.MeshStandardMaterial({
+      color: 0x6b7280,
+      roughness: 0.88,
+      metalness: 0.05,
+    });
+
+    // Culvert Floor Slab (X: -22 to +22, Z: -7.2 to +7.2)
+    const culvertFloor = new THREE.Mesh(new THREE.BoxGeometry(44, 0.8, 14.4), concreteMat);
+    culvertFloor.position.set(0, -0.4, 0);
+    culvertFloor.receiveShadow = true;
+    culvertGroup.add(culvertFloor);
+
+    // Culvert Back Wall (Z = -6.6)
+    const culvertBackWall = new THREE.Mesh(new THREE.BoxGeometry(44, 7.2, 1.2), concreteMat);
+    culvertBackWall.position.set(0, 3.2, -6.6);
+    culvertBackWall.castShadow = true;
+    culvertBackWall.receiveShadow = true;
+    culvertGroup.add(culvertBackWall);
+
+    // Culvert Front Wall (Z = +6.6) — smoothly hides in Cutaway Mode
+    const culvertFrontMat = concreteMat.clone();
+    culvertFrontMat.transparent = true;
+    const culvertFrontWall = new THREE.Mesh(new THREE.BoxGeometry(44, 7.2, 1.2), culvertFrontMat);
+    culvertFrontWall.position.set(0, 3.2, 6.6);
+    culvertFrontWall.castShadow = true;
+    culvertFrontWall.receiveShadow = true;
+    culvertGroup.add(culvertFrontWall);
+
+    // Earthen Creek Banks (Australian ochre-slate soil slopes)
+    const bankMat = new THREE.MeshStandardMaterial({
+      color: 0x5c4033,
+      roughness: 0.95,
+      metalness: 0.02,
+      flatShading: true,
+    });
+    const bankFrontMat = bankMat.clone();
+    bankFrontMat.transparent = true;
+
+    function createBank(zSign, mat) {
+      const geo = new THREE.BoxGeometry(44, 6.8, 7.5, 16, 4, 4);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const z = pos.getZ(i);
+        // Slope away from culvert wall
+        const distFromCulvert = zSign > 0 ? (z + 3.75) : (3.75 - z);
+        if (y > 0) {
+          const undulation = Math.sin(x * 0.25) * 0.35 + Math.cos(z * 0.6) * 0.25;
+          pos.setY(i, y + undulation - distFromCulvert * 0.12);
+        }
+      }
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(0, 2.6, zSign * 10.95);
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    const backBank = createBank(-1, bankMat);
+    const frontBank = createBank(1, bankFrontMat);
+    culvertGroup.add(backBank, frontBank);
+
+    // =========================================================================
+    // 5. OUTER RECYCLED HDPE CHASSIS (7.4 X x 6.0 Y x 12.0 Z)
+    // =========================================================================
+    const chassisGroup = new THREE.Group();
+    scene.add(chassisGroup);
+
+    const hdpeMat = new THREE.MeshStandardMaterial({
+      color: 0x1f2429,
+      roughness: 0.62,
+      metalness: 0.12,
+    });
+    const hdpeFrontMat = hdpeMat.clone();
+    hdpeFrontMat.transparent = true;
+
+    const epdmMat = new THREE.MeshStandardMaterial({
+      color: 0x111315,
+      roughness: 0.9,
+      metalness: 0.05,
+    });
+
+    const steelMat = new THREE.MeshStandardMaterial({
+      color: 0xcbd5e1,
+      roughness: 0.32,
+      metalness: 0.85,
+    });
+
+    // Cassette Base Plate
+    const basePlate = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.25, 11.8), hdpeMat);
+    basePlate.position.set(0, 0.125, 0);
+    basePlate.castShadow = true;
+    basePlate.receiveShadow = true;
+    chassisGroup.add(basePlate);
+
+    // Back HDPE Wall (Z = -5.85) with external vertical structural ribs
+    const backHdpeWall = new THREE.Mesh(new THREE.BoxGeometry(7.6, 6.0, 0.22), hdpeMat);
+    backHdpeWall.position.set(0, 3.0, -5.85);
+    backHdpeWall.castShadow = true;
+    chassisGroup.add(backHdpeWall);
+
+    // Front HDPE Wall Group (smoothly opens/fades in Cutaway Mode)
+    const frontHdpeGroup = new THREE.Group();
+    const frontHdpeWall = new THREE.Mesh(new THREE.BoxGeometry(7.6, 6.0, 0.22), hdpeFrontMat);
+    frontHdpeWall.position.set(0, 3.0, 5.85);
+    frontHdpeWall.castShadow = true;
+    frontHdpeGroup.add(frontHdpeWall);
+
+    // Structural vertical ribs on front & back walls
+    for (let rx = -3.2; rx <= 3.21; rx += 1.6) {
+      const ribBack = new THREE.Mesh(new THREE.BoxGeometry(0.24, 5.8, 0.26), hdpeMat);
+      ribBack.position.set(rx, 3.0, -5.98);
+      chassisGroup.add(ribBack);
+
+      const ribFront = new THREE.Mesh(new THREE.BoxGeometry(0.24, 5.8, 0.26), hdpeFrontMat);
+      ribFront.position.set(rx, 3.0, 5.98);
+      frontHdpeGroup.add(ribFront);
+    }
+    chassisGroup.add(frontHdpeGroup);
+
+    // Interlocking EPDM Rubber Tongue-and-Groove Side Gaskets (sealing against concrete culvert)
+    for (const xPos of [-3.7, 3.7]) {
+      for (const zSign of [-1, 1]) {
+        const gasket = new THREE.Mesh(new THREE.BoxGeometry(0.32, 6.0, 0.35), epdmMat);
+        gasket.position.set(xPos, 3.0, zSign * 5.98);
+        chassisGroup.add(gasket);
+      }
+    }
+
+    // Perforated Intake (-X) and Outflow (+X) Structural Grate Bars
+    for (const xFace of [-3.75, 3.75]) {
+      // Top & Bottom headers (Top header sits at y = 5.35 to form the flash-flood overflow weir notch!)
+      const topWeirLip = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.3, 11.8), hdpeMat);
+      topWeirLip.position.set(xFace, 5.35, 0);
+      chassisGroup.add(topWeirLip);
+
+      // Raised weir side cheeks (creates a clear spillway notch in the center 8.4 units)
+      for (const zCheek of [-5.0, 5.0]) {
+        const cheek = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.65, 1.8), hdpeMat);
+        cheek.position.set(xFace, 5.68, zCheek);
+        chassisGroup.add(cheek);
+      }
+
+      // Vertical grate bars
+      for (let zBar = -5.2; zBar <= 5.21; zBar += 0.8) {
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 5.2, 0.12), hdpeMat);
+        bar.position.set(xFace, 2.7, zBar);
+        chassisGroup.add(bar);
+      }
+    }
+
+    // Four Heavy-Duty Top Lifting Eyes (Stainless Shackles)
+    const liftingCorners = [
+      [-3.4, -5.5], [3.4, -5.5],
+      [-3.4,  5.5], [3.4,  5.5],
+    ];
+    liftingCorners.forEach(([lx, lz]) => {
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.18, 0.6), steelMat);
+      pad.position.set(lx, 6.05, lz);
+      chassisGroup.add(pad);
+
+      const eye = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.075, 10, 20), steelMat);
+      eye.position.set(lx, 6.32, lz);
+      eye.rotation.y = Math.PI / 2;
+      chassisGroup.add(eye);
+    });
+
+    // =========================================================================
+    // 6. THREE REMOVABLE INTERNAL MESH SUB-BASKETS + INSTANCED MEDIA
+    // =========================================================================
+    const basketWidthX = 2.25;
+    const basketHeightY = 5.0;
+    const basketDepthZ = 11.2;
+
+    const meshFrameMat = new THREE.MeshStandardMaterial({
+      color: 0x94a3b8,
+      roughness: 0.4,
+      metalness: 0.75,
+    });
+    const wireframeMeshMat = new THREE.MeshBasicMaterial({
+      color: 0x64748b,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.22,
+    });
+
+    function createSubBasket(centerX, mediaConfig) {
+      const group = new THREE.Group();
+      group.position.set(centerX, 0.28, 0);
+
+      // Perforated wireframe cage
+      const cage = new THREE.Mesh(
+        new THREE.BoxGeometry(basketWidthX, basketHeightY, basketDepthZ, 4, 8, 16),
+        wireframeMeshMat
+      );
+      cage.position.y = basketHeightY / 2;
+      group.add(cage);
+
+      // Corner structural rails
+      const postGeo = new THREE.BoxGeometry(0.1, basketHeightY, 0.1);
+      for (const sx of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          const post = new THREE.Mesh(postGeo, meshFrameMat);
+          post.position.set(sx * (basketWidthX / 2), basketHeightY / 2, sz * (basketDepthZ / 2));
+          group.add(post);
+        }
+      }
+
+      // Top rim frame
+      const rimX = new THREE.BoxGeometry(basketWidthX + 0.1, 0.12, 0.12);
+      const rimZ = new THREE.BoxGeometry(0.12, 0.12, basketDepthZ + 0.1);
+      for (const sz of [-1, 1]) {
+        const r = new THREE.Mesh(rimX, meshFrameMat);
+        r.position.set(0, basketHeightY, sz * (basketDepthZ / 2));
+        group.add(r);
+      }
+      for (const sx of [-1, 1]) {
+        const r = new THREE.Mesh(rimZ, meshFrameMat);
+        r.position.set(sx * (basketWidthX / 2), basketHeightY, 0);
+        group.add(r);
+      }
+
+      // Top Excavator Grab Handles (2 per basket)
+      for (const hz of [-3.2, 3.2]) {
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.055, 8, 16, Math.PI), steelMat);
+        handle.position.set(0, basketHeightY + 0.05, hz);
+        group.add(handle);
+      }
+
+      // Instanced Media Pellets / Cobbles
+      const { count, geo, mat, scaleRange, colors } = mediaConfig;
+      const instMesh = new THREE.InstancedMesh(geo, mat, count);
+      instMesh.castShadow = false;
+      instMesh.receiveShadow = true;
+
+      const dummy = new THREE.Object3D();
+      const color = new THREE.Color();
+      const padX = basketWidthX * 0.44;
+      const padZ = basketDepthZ * 0.46;
+      const fillHeight = basketHeightY * 0.90;
+
+      for (let i = 0; i < count; i++) {
+        dummy.position.set(
+          (Math.random() * 2 - 1) * padX,
+          0.22 + Math.random() * fillHeight,
+          (Math.random() * 2 - 1) * padZ
+        );
+        dummy.rotation.set(
+          Math.random() * Math.PI,
+          Math.random() * Math.PI,
+          Math.random() * Math.PI
+        );
+        const s = scaleRange[0] + Math.random() * (scaleRange[1] - scaleRange[0]);
+        dummy.scale.set(s * (0.85 + Math.random() * 0.3), s * (0.85 + Math.random() * 0.3), s * (0.85 + Math.random() * 0.3));
+        dummy.updateMatrix();
+        instMesh.setMatrixAt(i, dummy.matrix);
+
+        if (colors && colors.length > 0) {
+          color.setHex(colors[Math.floor(Math.random() * colors.length)]);
+          instMesh.setColorAt(i, color);
+        }
+      }
+      instMesh.instanceMatrix.needsUpdate = true;
+      if (instMesh.instanceColor) instMesh.instanceColor.needsUpdate = true;
+      group.add(instMesh);
+
+      scene.add(group);
+      return group;
+    }
+
+    // Zone 1: Coarse 25–40 mm Crushed Glass / Limestone Cobbles (Upstream, x = -2.42)
+    const basket1 = createSubBasket(-2.42, {
+      count: 680,
+      geo: new THREE.DodecahedronGeometry(0.24, 0),
+      mat: new THREE.MeshStandardMaterial({
+        roughness: 0.35,
+        metalness: 0.1,
+        flatShading: true,
+      }),
+      scaleRange: [0.85, 1.35],
+      colors: [0xcbd5e1, 0x94a3b8, 0xa7f3d0, 0xe2e8f0, 0xbae6fd],
+    });
+
+    // Ferric Hydroxide ("Yellow Boy") Sludge Blinding Overlay inside Zone 1
+    const sludgeMat = new THREE.MeshStandardMaterial({
+      color: 0xc2410c,
+      emissive: 0x431407,
+      emissiveIntensity: 0.25,
+      roughness: 0.92,
+      transparent: true,
+      opacity: 0.0,
+    });
+    const sludgeBox = new THREE.Mesh(
+      new THREE.BoxGeometry(basketWidthX * 0.96, basketHeightY * 0.92, basketDepthZ * 0.96),
+      sludgeMat
+    );
+    sludgeBox.position.set(0, basketHeightY * 0.46, 0);
+    basket1.add(sludgeBox);
+
+    // Zone 2: 10–15 mm Carbonated Red Mud Geopolymer Pellets (Middle, x = 0)
+    const basket2 = createSubBasket(0.0, {
+      count: 1350,
+      geo: new THREE.IcosahedronGeometry(0.14, 0),
+      mat: new THREE.MeshStandardMaterial({
+        roughness: 0.82,
+        metalness: 0.08,
+        flatShading: true,
+      }),
+      scaleRange: [0.8, 1.2],
+      colors: [0x9e3d28, 0xb4462c, 0x8a3220, 0xa8432a],
+    });
+
+    // Zone 3: 5–10 mm Pelletized Biosolids Biochar (Downstream, x = +2.42)
+    const basket3 = createSubBasket(2.42, {
+      count: 1600,
+      geo: new THREE.CylinderGeometry(0.08, 0.08, 0.22, 6),
+      mat: new THREE.MeshStandardMaterial({
+        roughness: 0.94,
+        metalness: 0.05,
+      }),
+      scaleRange: [0.75, 1.15],
+      colors: [0x16181a, 0x1e2124, 0x101214, 0x24282c],
+    });
+
+    // =========================================================================
+    // 7. ZERO-TECH DIAGNOSTICS: UPSTREAM & DOWNSTREAM PIEZOMETER STANDPIPES
+    // =========================================================================
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe2e8f0,
+      roughness: 0.08,
+      metalness: 0.0,
+      transmission: 0.72,
+      transparent: true,
+      opacity: 0.45,
+    });
+
+    function createPiezometer(xPos, waterHex) {
+      const group = new THREE.Group();
+      group.position.set(xPos, 0.2, 5.45);
+
+      // Clear acrylic vertical tube (height 7.2 units = 720 mm)
+      const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 7.2, 20, 1, true), glassMat);
+      tube.position.y = 3.6;
+      group.add(tube);
+
+      // Top vented cap & bottom elbow collar
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.16, 16), hdpeMat);
+      cap.position.y = 7.22;
+      group.add(cap);
+
+      const baseCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.25, 16), hdpeMat);
+      baseCollar.position.y = 0.12;
+      group.add(baseCollar);
+
+      // Millimeter graduation tick marks (every 0.5 units = 50 mm)
+      const tickMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+      for (let ty = 0.5; ty <= 6.5; ty += 0.5) {
+        const isMajor = Math.abs(ty % 1.0) < 0.01;
+        const tick = new THREE.Mesh(
+          new THREE.TorusGeometry(0.245, isMajor ? 0.018 : 0.009, 6, 16),
+          tickMat
+        );
+        tick.rotation.x = Math.PI / 2;
+        tick.position.y = ty;
+        group.add(tick);
+      }
+
+      // Internal glowing water column (scaled dynamically on Y)
+      const colMat = new THREE.MeshStandardMaterial({
+        color: waterHex,
+        emissive: waterHex,
+        emissiveIntensity: 0.55,
+        roughness: 0.2,
+        transparent: true,
+        opacity: 0.88,
+      });
+      const waterCol = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.0, 16), colMat);
+      waterCol.position.y = 0.5;
+      group.add(waterCol);
+
+      scene.add(group);
+      return { group, waterCol };
+    }
+
+    const piezoUpstream = createPiezometer(-4.15, 0xf59e0b);
+    const piezoDownstream = createPiezometer(4.15, 0x38bdf8);
+
+    // =========================================================================
+    // 8. ANIMATED WATER SURFACES & FLASH-FLOOD OVERFLOW WEIR SHEET
+    // =========================================================================
+    const waterUpstreamMat = new THREE.MeshPhysicalMaterial({
+      color: 0xb45309,
+      emissive: 0x451a03,
+      emissiveIntensity: 0.2,
+      roughness: 0.2,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.72,
+    });
+
+    const waterDownstreamMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0284c7,
+      emissive: 0x082f49,
+      emissiveIntensity: 0.25,
+      roughness: 0.12,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.65,
+    });
+
+    const upstreamWaterGeo = new THREE.PlaneGeometry(18.2, 11.8, 24, 12);
+    upstreamWaterGeo.rotateX(-Math.PI / 2);
+    const upstreamWater = new THREE.Mesh(upstreamWaterGeo, waterUpstreamMat);
+    upstreamWater.position.set(-12.9, 3.6, 0);
+    scene.add(upstreamWater);
+
+    const downstreamWaterGeo = new THREE.PlaneGeometry(18.2, 11.8, 24, 12);
+    downstreamWaterGeo.rotateX(-Math.PI / 2);
+    const downstreamWater = new THREE.Mesh(downstreamWaterGeo, waterDownstreamMat);
+    downstreamWater.position.set(12.9, 3.45, 0);
+    scene.add(downstreamWater);
+
+    // Flash-Flood Overflow Sheet (arches over top weir when floodLerp > 0.05)
+    const overflowMat = new THREE.MeshPhysicalMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0369a1,
+      emissiveIntensity: 0.35,
+      roughness: 0.15,
+      transparent: true,
+      opacity: 0.0,
+      side: THREE.DoubleSide,
+    });
+    const overflowGroup = new THREE.Group();
+    const overflowTopSheet = new THREE.Mesh(new THREE.BoxGeometry(7.7, 0.28, 8.2), overflowMat);
+    overflowTopSheet.position.set(0, 5.62, 0);
+    overflowGroup.add(overflowTopSheet);
+
+    const overflowCascade = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.2, 8.2), overflowMat);
+    overflowCascade.position.set(4.0, 4.55, 0);
+    overflowCascade.rotation.z = -0.18;
+    overflowGroup.add(overflowCascade);
+    scene.add(overflowGroup);
+
+    // =========================================================================
+    // 9. ANIMATED 3D WATER & SILT PARTICLE SYSTEM
+    // =========================================================================
+    function createParticleTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+      grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      grad.addColorStop(0.45, 'rgba(255, 255, 255, 0.75)');
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(c);
+      return tex;
+    }
+
+    const PARTICLE_COUNT = 1800;
+    const pPositions = new Float32Array(PARTICLE_COUNT * 3);
+    const pColors = new Float32Array(PARTICLE_COUNT * 3);
+    const pMeta = []; // { speed, isSilt, isOverflow, baseY, phase }
+
+    const colAmber = new THREE.Color(0xf59e0b);
+    const colSilt  = new THREE.Color(0x9a3412);
+    const colTeal  = new THREE.Color(0x2dd4bf);
+    const colCyan  = new THREE.Color(0x38bdf8);
+    const tempCol  = new THREE.Color();
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const x = -18 + Math.random() * 36;
+      const y = 0.4 + Math.random() * 3.1;
+      const z = (Math.random() * 2 - 1) * 5.2;
+      pPositions[i * 3] = x;
+      pPositions[i * 3 + 1] = y;
+      pPositions[i * 3 + 2] = z;
+
+      pMeta.push({
+        speed: 2.2 + Math.random() * 1.8,
+        isSilt: i < PARTICLE_COUNT * 0.16,
+        isOverflow: i >= PARTICLE_COUNT * 0.85,
+        baseY: y,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+    particleGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
+
+    const particleMat = new THREE.PointsMaterial({
+      size: 0.34,
+      map: createParticleTexture(),
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.88,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+
+    const particleSystem = new THREE.Points(particleGeo, particleMat);
+    scene.add(particleSystem);
+
+    // =========================================================================
+    // 10. 3D PROJECTED FLOATING LABELS
+    // =========================================================================
+    const labelsLayer = document.getElementById('labels-layer');
+    const labelDefs = [
+      { id: 'lbl-z1', text: 'Zone 1: Crushed Glass Pre-Filter', sub: 'Traps silt & Fe floc', pos: new THREE.Vector3(-2.42, 5.8, 0), dot: '#cbd5e1' },
+      { id: 'lbl-z2', text: 'Zone 2: Red Mud Pellets', sub: 'pH 2.5 → 7.0 + Metals', pos: new THREE.Vector3(0.0, 5.8, 0), dot: '#d95338' },
+      { id: 'lbl-z3', text: 'Zone 3: Biosolids Biochar', sub: 'PFAS & Organics', pos: new THREE.Vector3(2.42, 5.8, 0), dot: '#64748b' },
+      { id: 'lbl-p1', text: 'Upstream Piezometer', sub: 'Inflow Head', pos: new THREE.Vector3(-4.15, 7.8, 5.45), dot: '#f59e0b' },
+      { id: 'lbl-p2', text: 'Downstream Piezometer', sub: 'Outflow Head', pos: new THREE.Vector3(4.15, 7.8, 5.45), dot: '#38bdf8' },
+    ];
+
+    const labelElements = labelDefs.map((def) => {
+      const el = document.createElement('div');
+      el.className = 'label-3d glass-panel rounded-lg px-2.5 py-1.5 text-[11px] whitespace-nowrap';
+      el.innerHTML = `
+        <div class="flex items-center gap-1.5 font-medium text-slate-100">
+          <span class="w-2 h-2 rounded-full shrink-0" style="background:${def.dot}"></span>
+          <span>${def.text}</span>
+        </div>
+        <div class="text-[10px] font-mono text-slate-400 pl-3.5">${def.sub}</div>
+      `;
+      labelsLayer.appendChild(el);
+      return { def, el };
+    });
+
+    // =========================================================================
+    // 11. UI INTERACTIONS, CAMERA PRESETS & TELEMETRY
+    // =========================================================================
+    const btnNormal = document.getElementById('mode-normal');
+    const btnCutaway = document.getElementById('mode-cutaway');
+    const btnExploded = document.getElementById('mode-exploded');
+    const btnFlood = document.getElementById('mode-flood');
+    const btnLabels = document.getElementById('btn-labels');
+    const clogSlider = document.getElementById('clog-slider');
+    const clogReadout = document.getElementById('clog-readout');
+
+    const elPhOut = document.getElementById('val-ph-out');
+    const elHeadLoss = document.getElementById('val-headloss');
+    const elMetals = document.getElementById('val-metals');
+    const elPfas = document.getElementById('val-pfas');
+    const elStatusPill = document.getElementById('status-pill');
+    const elSwapAlert = document.getElementById('swap-alert');
+
+    function setBtnActive(btn, active) {
+      if (active) {
+        btn.className = 'mode-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition text-center bg-cyan-500/20 border-cyan-400/60 text-cyan-200';
+      } else {
+        btn.className = 'mode-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition text-center bg-slate-800/70 border-slate-700/60 text-slate-300 hover:bg-slate-700/70';
+      }
+    }
+
+    function syncUI() {
+      const isNormal = !state.cutaway && !state.exploded && !state.flashFlood;
+      setBtnActive(btnNormal, isNormal);
+      setBtnActive(btnCutaway, state.cutaway);
+      setBtnActive(btnExploded, state.exploded);
+      setBtnActive(btnFlood, state.flashFlood);
+
+      // Telemetry calculations
+      const headLossMm = Math.round(15 + state.clog * 200 + (state.flashFlood ? 35 : 0));
+      const outPh = (7.2 - state.clog * 0.25 - (state.flashFlood ? 0.55 : 0)).toFixed(1);
+      const metalsPct = (98.4 - state.clog * 1.6 - (state.flashFlood ? 4.2 : 0)).toFixed(1);
+      const pfasPct = (99.1 - state.clog * 0.9 - (state.flashFlood ? 3.5 : 0)).toFixed(1);
+
+      elHeadLoss.textContent = headLossMm;
+      elPhOut.textContent = outPh;
+      elMetals.textContent = `${metalsPct}%`;
+      elPfas.textContent = `${pfasPct}%`;
+
+      if (headLossMm >= 150) {
+        elSwapAlert.classList.remove('hidden');
+        elStatusPill.textContent = 'High Head Loss';
+        elStatusPill.className = 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      } else if (state.flashFlood) {
+        elSwapAlert.classList.add('hidden');
+        elStatusPill.textContent = 'Weir Bypass Active';
+        elStatusPill.className = 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40';
+      } else {
+        elSwapAlert.classList.add('hidden');
+        elStatusPill.textContent = 'Optimal Flow';
+        elStatusPill.className = 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      }
+    }
+
+    btnNormal.addEventListener('click', () => {
+      state.cutaway = false;
+      state.exploded = false;
+      state.flashFlood = false;
+      syncUI();
+    });
+
+    btnCutaway.addEventListener('click', () => {
+      state.cutaway = !state.cutaway;
+      syncUI();
+    });
+
+    btnExploded.addEventListener('click', () => {
+      state.exploded = !state.exploded;
+      syncUI();
+    });
+
+    btnFlood.addEventListener('click', () => {
+      state.flashFlood = !state.flashFlood;
+      syncUI();
+    });
+
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      btnLabels.textContent = `Labels: ${state.showLabels ? 'ON' : 'OFF'}`;
+      labelsLayer.style.display = state.showLabels ? 'block' : 'none';
+    });
+
+    clogSlider.addEventListener('input', (e) => {
+      const pct = parseInt(e.target.value, 10);
+      state.clog = pct / 100;
+      clogReadout.textContent = `${pct}%`;
+      syncUI();
+    });
+
+    // Camera Presets
+    const cameraPresets = {
+      iso:   { pos: new THREE.Vector3(13.5, 11.5, 18.5), look: new THREE.Vector3(0, 2.8, 0) },
+      side:  { pos: new THREE.Vector3(0.0, 4.2, 20.5),   look: new THREE.Vector3(0, 3.0, 0) },
+      top:   { pos: new THREE.Vector3(0.0, 23.0, 4.5),   look: new THREE.Vector3(0, 2.0, 0) },
+      piezo: { pos: new THREE.Vector3(0.0, 5.4, 13.8),   look: new THREE.Vector3(0, 4.2, 5.4) },
+    };
+
+    document.querySelectorAll('.cam-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-cam');
+        const preset = cameraPresets[key];
+        if (!preset) return;
+        camTransition.targetPos.copy(preset.pos);
+        camTransition.targetLook.copy(preset.look);
+        camTransition.active = true;
+
+        // Auto-enable cutaway for Side Cross-Section for maximum clarity
+        if (key === 'side' && !state.cutaway) {
+          state.cutaway = true;
+          syncUI();
+        }
+      });
+    });
+
+    // =========================================================================
+    // 12. ANIMATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+    const projVec = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      // Smoothly interpolate mode states
+      state.cutawayLerp = THREE.MathUtils.lerp(state.cutawayLerp, state.cutaway ? 1 : 0, dt * 6);
+      state.explodedLerp = THREE.MathUtils.lerp(state.explodedLerp, state.exploded ? 1 : 0, dt * 5);
+      state.floodLerp = THREE.MathUtils.lerp(state.floodLerp, state.flashFlood ? 1 : 0, dt * 4);
+
+      // 1) Cutaway animation (hide front concrete wall, front earthen bank, and front HDPE wall)
+      const frontOpacity = Math.max(0, 1 - state.cutawayLerp * 1.15);
+      culvertFrontMat.opacity = frontOpacity;
+      bankFrontMat.opacity = frontOpacity;
+      hdpeFrontMat.opacity = frontOpacity;
+      culvertFrontWall.visible = frontOpacity > 0.02;
+      frontBank.visible = frontOpacity > 0.02;
+      frontHdpeGroup.visible = frontOpacity > 0.02;
+      frontHdpeGroup.position.z = state.cutawayLerp * 2.2;
+
+      // 2) Exploded view animation (staggered vertical lift of the 3 sub-baskets)
+      basket1.position.y = 0.28 + state.explodedLerp * 5.6;
+      basket2.position.y = 0.28 + state.explodedLerp * 7.2;
+      basket3.position.y = 0.28 + state.explodedLerp * 8.8;
+
+      // 3) Sludge blinding overlay in Zone 1
+      sludgeMat.opacity = state.clog * 0.72;
+
+      // 4) Water levels & Piezometer water columns
+      const baseDownY = 3.35 + state.floodLerp * 0.65;
+      const headDiffUnits = 0.15 + state.clog * 2.0; // up to +200 mm (2.0 units)
+      const upWaterY = Math.min(5.78, baseDownY + headDiffUnits + state.floodLerp * 2.1);
+
+      upstreamWater.position.y = upWaterY + Math.sin(elapsed * 2.2) * 0.03;
+      downstreamWater.position.y = baseDownY + Math.cos(elapsed * 2.0) * 0.03;
+
+      // Piezometer columns
+      const upColH = Math.max(0.5, upWaterY - 0.15);
+      const downColH = Math.max(0.5, baseDownY - 0.15);
+      piezoUpstream.waterCol.scale.y = upColH;
+      piezoUpstream.waterCol.position.y = upColH / 2;
+      piezoDownstream.waterCol.scale.y = downColH;
+      piezoDownstream.waterCol.position.y = downColH / 2;
+
+      // Flash-flood overflow sheet
+      overflowMat.opacity = state.floodLerp * 0.78;
+      overflowGroup.visible = state.floodLerp > 0.02;
+
+      // 5) Update 3D water & silt particles
+      const posArr = particleGeo.attributes.position.array;
+      const colArr = particleGeo.attributes.color.array;
+      const flowSpeedMult = 1.0 - state.clog * 0.45 + state.floodLerp * 0.65;
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const m = pMeta[i];
+        const idx = i * 3;
+        let x = posArr[idx];
+        let y = posArr[idx + 1];
+        let z = posArr[idx + 2];
+
+        // Overflow weir particles during Flash-Flood Mode
+        if (m.isOverflow && state.floodLerp > 0.15) {
+          x += m.speed * 1.45 * dt;
+          if (x < -3.8) {
+            y = upWaterY - 0.25 + Math.sin(elapsed * 3 + m.phase) * 0.12;
+          } else if (x <= 3.8) {
+            y = 5.65 + Math.sin(elapsed * 6 + m.phase) * 0.08;
+          } else if (x < 6.0) {
+            const t = (x - 3.8) / 2.2;
+            y = THREE.MathUtils.lerp(5.65, baseDownY, t * t);
+          } else {
+            y = baseDownY - 0.2 + Math.sin(elapsed * 3 + m.phase) * 0.1;
+          }
+          z = THREE.MathUtils.clamp(z, -3.9, 3.9);
+          if (x > 18) x = -18;
+
+          tempCol.copy(colAmber).lerp(colCyan, THREE.MathUtils.clamp((x + 4) / 10, 0, 0.55));
+        } else {
+          // Standard horizontal through-flow
+          const inCassette = x > -3.7 && x < 3.7;
+          const speed = m.speed * (inCassette ? flowSpeedMult * 0.72 : flowSpeedMult);
+          x += speed * dt;
+
+          // Silt particles drop & settle in Zone 1
+          if (m.isSilt && x > -3.4 && x < -1.2) {
+            x -= speed * 0.55 * dt;
+            y -= 1.4 * dt;
+            if (y < 0.35) {
+              // Respawn upstream after settling
+              x = -17 - Math.random() * 2;
+              y = 0.5 + Math.random() * 2.8;
+            }
+          } else {
+            // Gentle wave motion
+            const maxY = x < 0 ? upWaterY - 0.35 : baseDownY - 0.3;
+            y = Math.min(maxY, m.baseY + Math.sin(elapsed * 2.5 + m.phase + x * 0.4) * 0.14);
+          }
+
+          if (x > 18) {
+            x = -18;
+            y = 0.4 + Math.random() * 2.9;
+          }
+
+          // Dynamic chemistry color transition across the 3 zones
+          if (m.isSilt && x < -1.1) {
+            tempCol.copy(colSilt);
+          } else if (x < -1.2) {
+            tempCol.copy(colAmber);
+          } else if (x < 1.2) {
+            const t = (x + 1.2) / 2.4;
+            tempCol.copy(colAmber).lerp(colTeal, t);
+          } else if (x < 3.6) {
+            const t = (x - 1.2) / 2.4;
+            tempCol.copy(colTeal).lerp(colCyan, t);
+          } else {
+            tempCol.copy(colCyan);
+          }
+        }
+
+        posArr[idx] = x;
+        posArr[idx + 1] = y;
+        posArr[idx + 2] = z;
+
+        colArr[idx] = tempCol.r;
+        colArr[idx + 1] = tempCol.g;
+        colArr[idx + 2] = tempCol.b;
+      }
+
+      particleGeo.attributes.position.needsUpdate = true;
+      particleGeo.attributes.color.needsUpdate = true;
+
+      // 6) Smooth Camera Preset Transition
+      if (camTransition.active) {
+        camera.position.lerp(camTransition.targetPos, dt * 4.5);
+        controls.target.lerp(camTransition.targetLook, dt * 4.5);
+        if (camera.position.distanceTo(camTransition.targetPos) < 0.08) {
+          camTransition.active = false;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+
+      // 7) Update 3D Projected Labels
+      if (state.showLabels) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        labelElements.forEach(({ def, el }, idx) => {
+          projVec.copy(def.pos);
+          // Follow exploded basket heights for Zone 1, 2, 3 labels
+          if (idx === 0) projVec.y += state.explodedLerp * 5.6;
+          if (idx === 1) projVec.y += state.explodedLerp * 7.2;
+          if (idx === 2) projVec.y += state.explodedLerp * 8.8;
+
+          projVec.project(camera);
+          const isBehind = projVec.z > 1;
+          if (isBehind) {
+            el.style.opacity = '0';
+          } else {
+            const sx = (projVec.x * 0.5 + 0.5) * w;
+            const sy = (-projVec.y * 0.5 + 0.5) * h;
+            el.style.left = `${sx}px`;
+            el.style.top = `${sy}px`;
+            el.style.opacity = '1';
+          }
+        });
+      }
+    }
+
+    // Handle Window Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Initialize UI & Start Loop
+    syncUI();
+    animate();
+  </script>
+</body>
+</html>
