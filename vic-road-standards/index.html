@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIC Road & Pothole Standards — Organic Chemist's Spec Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --surface: #121a2a;
+      --surface-2: #182338;
+      --border: #253452;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --purple: #a78bfa;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #14223d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 27, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #08101c;
+      font-family: var(--mono);
+      font-size: 1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #08101c;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #7dd3fc; color: #08101c; }
+
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .section-head p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Tabs / Filters */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .pill.active, .pill:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Standards Grid */
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1rem;
+    }
+
+    .std-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .std-card:hover {
+      transform: translateY(-2px);
+      border-color: #3b5280;
+    }
+
+    .std-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .std-code {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .std-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .std-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .std-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .chem-box {
+      background: rgba(167, 139, 250, 0.08);
+      border-left: 3px solid var(--purple);
+      padding: 0.65rem 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.83rem;
+    }
+
+    .chem-box strong {
+      color: var(--purple);
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+      font-family: var(--mono);
+      background: var(--surface-2);
+      padding: 0.7rem;
+      border-radius: 8px;
+    }
+
+    .spec-list li::before {
+      content: "▸ ";
+      color: var(--accent-2);
+    }
+
+    .std-footer {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    /* Two-column Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 960px) {
+      .workbench { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .slider-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .slider-meta span:last-child {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .check-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      background: var(--surface-2);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-pass { background: rgba(16, 185, 129, 0.16); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-warn { background: rgba(245, 158, 11, 0.16); color: var(--accent-2); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-fail { background: rgba(239, 68, 68, 0.16); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .score-banner {
+      margin-top: 1rem;
+      padding: 0.9rem;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* RMC Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--surface-2);
+    }
+    td code {
+      font-family: var(--mono);
+      color: var(--accent);
+    }
+
+    /* Roadmap */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      position: relative;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .step h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1320px;
+      margin: 1rem auto 2rem;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media print {
+      header, .controls, .header-actions { display: none; }
+      body { background: #fff; color: #111; }
+      .std-card, .panel, .kpi-card, .step { border-color: #ccc; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">VIC</div>
+      <div>
+        <h1>Victorian Road & Pothole Standards Dashboard</h1>
+        <p>Formulation & Compliance Reference for Organic Chemists & Materials R&D (DTP / VicRoads / Austroads)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="exportSpecsJSON()">Export JSON Specs</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- KPI Strip -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">State Road Authority</div>
+      <div class="kpi-value">DTP (VicRoads)</div>
+      <div class="kpi-sub">Manages ~15% of network (freeways/arterials)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Mix Registration Gate</div>
+      <div class="kpi-value">RC 500.01</div>
+      <div class="kpi-sub">Mandatory for bituminous mixes on arterial roads</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Polymer Binder Spec</div>
+      <div class="kpi-value">ATS 3110</div>
+      <div class="kpi-sub">National Austroads PMB & Crumb Rubber standard</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Lab Accreditation</div>
+      <div class="kpi-value">NATA ISO 17025</div>
+      <div class="kpi-sub">Required for compliance test certificates</div>
+    </div>
+  </section>
+
+  <!-- Standards Explorer -->
+  <section>
+    <div class="section-head">
+      <div>
+        <h2>Standards & Specifications Explorer</h2>
+        <p>Filter Victorian (DTP) and Australian standards translated into chemical, rheological, and field-performance targets.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="searchInput" class="search-input" type="text" placeholder="Search by code, keyword, polymer, tack coat, viscosity, RC 500.01..." />
+      <div class="filter-pills" id="filterPills">
+        <button class="pill active" data-cat="All">All</button>
+        <button class="pill" data-cat="Binder Chemistry">Binder Chemistry</button>
+        <button class="pill" data-cat="Asphalt & Mix">Asphalt & Mix</button>
+        <button class="pill" data-cat="Emulsions & Adhesion">Emulsions & Adhesion</button>
+        <button class="pill" data-cat="Field & Potholes">Field & Potholes</button>
+        <button class="pill" data-cat="Lab Testing">Lab Testing</button>
+      </div>
+    </div>
+
+    <div class="standards-grid" id="standardsGrid"></div>
+  </section>
+
+  <!-- Chemist's Formulation Target Checker -->
+  <section>
+    <div class="section-head">
+      <div>
+        <h2>Organic Chemist's Formulation Target Bench</h2>
+        <p>Test your candidate pothole compound (bio-binder, polymer-modified cold mix, resin/polyurethane, or recycled modifier) against typical Victorian DTP / Austroads benchmarks.</p>
+      </div>
+    </div>
+
+    <div class="workbench">
+      <div class="panel">
+        <h3 style="font-size:1rem;">Candidate Material Properties</h3>
+        <div class="slider-group">
+          <div class="slider-row">
+            <div class="slider-meta">
+              <span>Softening Point (Ring & Ball)</span>
+              <span id="valSoftening">68 °C</span>
+            </div>
+            <input type="range" id="inSoftening" min="35" max="120" value="68" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-meta">
+              <span>Flash Point (Safety / Handling — AGPT-T112)</span>
+              <span id="valFlash">250 °C</span>
+            </div>
+            <input type="range" id="inFlash" min="150" max="320" value="250" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-meta">
+              <span>Compacted Air Voids (Water Ingress Control)</span>
+              <span id="valVoids">4.5 %</span>
+            </div>
+            <input type="range" id="inVoids" min="1" max="14" step="0.5" value="4.5" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-meta">
+              <span>Moisture Resistance (Tensile Strength Ratio — TSR)</span>
+              <span id="valTSR">85 %</span>
+            </div>
+            <input type="range" id="inTSR" min="50" max="100" value="85" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-meta">
+              <span>Cure / Open-to-Traffic Time (Field Patching)</span>
+              <span id="valCure">45 min</span>
+            </div>
+            <input type="range" id="inCure" min="5" max="240" step="5" value="45" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-meta">
+              <span>Finished Surface Tolerance (3m Straight-Edge)</span>
+              <span id="valFlat">8 mm</span>
+            </div>
+            <input type="range" id="inFlat" min="0" max="25" value="8" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="font-size:1rem;">Compliance Readiness Assessment</h3>
+        <div class="check-list" id="checkList"></div>
+        <div class="score-banner">
+          <div>
+            <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;">Overall Spec Alignment</div>
+            <div id="overallVerdict" style="font-weight:700;font-size:1rem;">Ready for NATA Lab Screening</div>
+          </div>
+          <div id="overallScore" style="font-family:var(--mono);font-size:1.4rem;font-weight:800;color:var(--green);">6/6</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pothole Intervention Matrix -->
+  <section class="panel">
+    <div class="section-head" style="margin-bottom:0.75rem;">
+      <div>
+        <h2>Victorian Pothole Intervention & Repair Matrix (RMP / Section 750)</h2>
+        <p>Typical intervention triggers and response windows under the Road Management Act 2004 framework.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Road Category (RMC)</th>
+            <th>Road Type</th>
+            <th>Typical Pothole Trigger</th>
+            <th>Response / Make-Safe</th>
+            <th>Key Technical Repair Requirement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Category 1</code></td>
+            <td>Major Freeways & High-Volume Arterials</td>
+            <td>Depth &gt; 50–80 mm, Width &gt; 300 mm</td>
+            <td>1 – 48 hours</td>
+            <td>Hot mix asphalt (Sec 407), tack coat (AS 1160), rapid traffic return</td>
+          </tr>
+          <tr>
+            <td><code>Category 2–3</code></td>
+            <td>Standard Arterials & Secondary Connectors</td>
+            <td>Depth &gt; 50–80 mm, Width &gt; 300 mm</td>
+            <td>72 hours – 2 weeks</td>
+            <td>Trim to vertical sound edges, dry/clean base, compact flush (&le;15 mm/3m)</td>
+          </tr>
+          <tr>
+            <td><code>Category 4–5</code></td>
+            <td>Local / Municipal Access Roads</td>
+            <td>Set by local council RMP</td>
+            <td>Several weeks (unless urgent hazard)</td>
+            <td>Best entry point for novel cold-mix / alternative chemistry field trials</td>
+          </tr>
+          <tr>
+            <td><code>Unsealed</code></td>
+            <td>Regional / Rural Gravel Roads</td>
+            <td>Depth &gt; 150 mm, Width &gt; 500 mm</td>
+            <td>Per regional RMP</td>
+            <td>Grading, moisture conditioning, and mechanical compaction</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Pathway to Approval -->
+  <section>
+    <div class="section-head">
+      <div>
+        <h2>R&D-to-Road Approval Pathway for Novel Formulations</h2>
+        <p>How an organic chemist gets a non-standard pothole repair material trialled and approved in Victoria.</p>
+      </div>
+    </div>
+    <div class="roadmap">
+      <div class="step">
+        <div class="step-num">STEP 01</div>
+        <h3>Bench & Environmental Screening</h3>
+        <p>Validate adhesion to wet/aged asphalt, UV/thermal stability (0°C–70°C pavement temp), and EPA Victoria leachate/VOC safety (no toxic runoff into stormwater).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 02</div>
+        <h3>NATA-Accredited Lab Testing</h3>
+        <p>Run AS/NZS 2891 & Austroads tests (wheel tracking/rutting, TSR moisture sensitivity, skid resistance/BPN, and binder rheology under ATS 3110).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 03</div>
+        <h3>Local Council Field Trial</h3>
+        <p>Bypass arterial red tape initially by partnering with a Victorian municipal council (which manages ~85% of roads) for a monitored low-speed trial patch.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 04</div>
+        <h3>DTP / RC 500.01 Registration</h3>
+        <p>Submit NATA test data and trial performance to DTP (VicRoads) for formal mix/product registration so VRMC contractors (Ventia, Downer, Fulton Hogan) can legally use it.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>Built for Materials & Organic Chemistry R&D • Always verify latest revisions on official Victorian & Austroads portals before lab certification.</div>
+  <div>
+    <a href="https://www.legislation.vic.gov.au/" target="_blank" rel="noopener">Legislation VIC</a> ·
+    <a href="https://transport.vic.gov.au/" target="_blank" rel="noopener">DTP Roads</a> ·
+    <a href="https://www.vic.gov.au/" target="_blank" rel="noopener">DTP Tech Pubs</a> ·
+    <a href="https://austroads.gov.au/publications/pavement" target="_blank" rel="noopener">Austroads</a>
+  </div>
+</footer>
+
+<script>
+  const STANDARDS = [
+    {
+      code: "AS 2008",
+      category: "Binder Chemistry",
+      title: "Bitumen for Pavements",
+      desc: "Baseline Australian Standard for paving-grade residual bitumens (C170, C320, C600) used as the base matrix in asphalt.",
+      chemistNote: "Defines baseline viscosity at 60°C & 135°C, penetration, flash point, and ageing resistance (RTFO). Any bio-binder or synthetic replacement must match or exceed these viscoelastic windows.",
+      specs: [
+        "Viscosity @ 60°C (C320): 260–380 Pa·s",
+        "Flash Point (min): 250 °C",
+        "Matter insoluble in toluene (max): 1.0%",
+        "RTFO viscosity ratio @ 60°C: durability proxy"
+      ],
+      url: "https://www.standards.org.au/",
+      urlLabel: "Standards Australia"
+    },
+    {
+      code: "ATS 3110",
+      category: "Binder Chemistry",
+      title: "Austroads Technical Spec: Polymer Modified Binders (PMBs)",
+      desc: "National specification governing supply, storage, and rheological performance of PMBs (e.g., A10E, A15E) and Crumb Rubber Modified binders.",
+      chemistNote: "Critical if you are formulating SBS, EVA, reactive elastomeric terpolymers, or recycled-plastic/rubber modifiers. Focuses on elastic recovery, softening point, and storage stability (phase separation).",
+      specs: [
+        "Softening Point (A15E typical): ≥ 82 °C",
+        "Torsional Recovery / Elastic Recovery @ 25°C",
+        "Segregation / Storage Stability (hot storage)",
+        "Dynamic Shear Rheometer (DSR) & Viscosity @ 165°C"
+      ],
+      url: "https://austroads.gov.au/publications/pavement",
+      urlLabel: "Austroads Portal"
+    },
+    {
+      code: "AS 1160",
+      category: "Emulsions & Adhesion",
+      title: "Bituminous Emulsions for Construction & Maintenance",
+      desc: "Specifies cationic and anionic bitumen emulsions used for tack coats, priming, and cold-applied maintenance.",
+      chemistNote: "Relevant for surfactant chemistry, breaking/curing kinetics, and interfacial adhesion between an existing wet/dusty pothole wall and a new patch compound.",
+      specs: [
+        "Tack coat: Cationic rapid-setting (CRS) emulsion",
+        "Diluted bitumen content: ≥ 30% for patching",
+        "Particle charge, residue on sieving & settlement",
+        "Water miscibility & curing rate control"
+      ],
+      url: "https://www.standards.org.au/",
+      urlLabel: "Standards Australia"
+    },
+    {
+      code: "VicRoads RC 500.01",
+      category: "Asphalt & Mix",
+      title: "Code of Practice: Registration of Bituminous Mix Designs",
+      desc: "Mandatory DTP registration gate for any asphalt mix (DGA, SMA, OGA, High Modulus) supplied to Victorian arterial roads.",
+      chemistNote: "Even if your chemistry is superior, contractors cannot use it on state arterials without 'General' or 'Trial' registration backed by NATA-accredited lab data.",
+      specs: [
+        "Requires NATA-accredited mix design report",
+        "Links to RC 500.16 testing protocols",
+        "Tracks binder grade, aggregate source & filler",
+        "Covers rutting, fatigue & moisture sensitivity"
+      ],
+      url: "https://www.vic.gov.au/",
+      urlLabel: "DTP Tech Pubs"
+    },
+    {
+      code: "VicRoads Sec 407",
+      category: "Asphalt & Mix",
+      title: "Standard Specification: Hot Mix Asphalt",
+      desc: "Governs manufacturing, material quality, mix design, supply, and placement of dense-graded asphalt used in structural patching.",
+      chemistNote: "Sets volumetric targets (air voids, VMA, binder film thickness) and thermal compaction windows. Low air voids are essential to prevent water ingress and repeat pothole failure.",
+      specs: [
+        "Target compacted air voids: ~3.0% – 6.0%",
+        "Strict placement & compaction temperature bands",
+        "Moisture sensitivity (TSR) typically ≥ 80%",
+        "Aggregate grading per AS 1141 series"
+      ],
+      url: "https://www.vic.gov.au/",
+      urlLabel: "DTP Tech Pubs"
+    },
+    {
+      code: "VicRoads Sec 750",
+      category: "Field & Potholes",
+      title: "Routine / Pavement Maintenance Requirements",
+      desc: "Dictates field execution for pothole patching, edge breaks, and surface depressions on Victorian arterial roads.",
+      chemistNote: "Defines real-world field constraints: vertical cutback edges, wet/dusty substrates, rapid compaction, and strict surface flatness so patches don't pond water or delaminate under heavy freight.",
+      specs: [
+        "Trim to sound vertical edges & remove loose debris",
+        "Apply tack coat (AS 1160) to base & vertical walls",
+        "Surface level variance: ≤ 15 mm under 3m straight-edge",
+        "Reinstate line markings within 7 days"
+      ],
+      url: "https://www.vic.gov.au/",
+      urlLabel: "DTP Tech Pubs"
+    },
+    {
+      code: "AS/NZS 2891",
+      category: "Lab Testing",
+      title: "Methods of Sampling and Testing Asphalt",
+      desc: "The core laboratory test suite used across Australia to measure mechanical and volumetric performance of compacted mixes.",
+      chemistNote: "Use these test methods in your lab to benchmark a novel compound against standard HMA: bulk density, air voids, Marshall/gyratory compaction, indirect tensile modulus, and moisture damage.",
+      specs: [
+        "AS/NZS 2891.8: Voids and density relationships",
+        "AS/NZS 2891.13.1: Resilient modulus (stiffness)",
+        "AGPT/T231: Deformation resistance (Wheel Tracking)",
+        "AGPT/T232: Stripping potential / TSR (Moisture)"
+      ],
+      url: "https://www.standards.org.au/",
+      urlLabel: "Standards Australia"
+    },
+    {
+      code: "AGPT-T102 / T103 / T112",
+      category: "Lab Testing",
+      title: "Austroads PMB Handling, Ageing & Flash Point Tests",
+      desc: "Standardized protocols for safely heating, ageing, and testing modified binders in the laboratory.",
+      chemistNote: "Essential for novel organic formulations: proves your binder won't degrade thermally during mixing (T103 mass loss/RTFO) or pose a fire/fume hazard on site (T112 flash point).",
+      specs: [
+        "AGPT-T102: Protocol for handling modified binders",
+        "AGPT-T103: Mass change / Loss on heating (RTFO)",
+        "AGPT-T112: Flash point of PMBs",
+        "RC 211.01 / RC 212.01: Moisture & binder recovery"
+      ],
+      url: "https://austroads.gov.au/publications/pavement",
+      urlLabel: "Austroads Portal"
+    },
+    {
+      code: "AGPT Part 7 & Part 5",
+      category: "Field & Potholes",
+      title: "Austroads Guide to Pavement Technology (Maintenance & Rehab)",
+      desc: "National engineering guidance on diagnosing pothole causes, cold-mix limitations, heavy patching, and moisture-driven failure.",
+      chemistNote: "Explicitly warns against poorly formulated cold-mixes that cause flushing, bleeding, or shoving under shear. Great reference for designing a next-gen reactive cold-patch.",
+      specs: [
+        "Part 7: Routine sealed & unsealed pothole patching",
+        "Part 5: Moisture-related distress & heavy patching",
+        "Part 8: Warns against bleeding/flushing cold-mixes",
+        "Skid resistance (BPN) requirements for surface safety"
+      ],
+      url: "https://austroads.gov.au/publications/pavement",
+      urlLabel: "Austroads Portal"
+    }
+  ];
+
+  let activeCat = "All";
+
+  function renderStandards() {
+    const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    const grid = document.getElementById("standardsGrid");
+    const filtered = STANDARDS.filter(s => {
+      const catMatch = activeCat === "All" || s.category === activeCat;
+      const text = (s.code + " " + s.title + " " + s.desc + " " + s.chemistNote + " " + s.specs.join(" ")).toLowerCase();
+      return catMatch && (!q || text.includes(q));
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">No standards match "${q}". Try clearing the search or filter.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(s => `
+      <article class="std-card">
+        <div class="std-top">
+          <span class="std-code">${s.code}</span>
+          <span class="std-cat">${s.category}</span>
+        </div>
+        <div class="std-title">${s.title}</div>
+        <p class="std-desc">${s.desc}</p>
+        <div class="chem-box">
+          <strong>Chemist's Translation</strong>
+          ${s.chemistNote}
+        </div>
+        <ul class="spec-list">
+          ${s.specs.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+        <div class="std-footer">
+          <span style="color:var(--muted);">Authority Reference</span>
+          <a href="${s.url}" target="_blank" rel="noopener">${s.urlLabel} ↗</a>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  // Filter pill listeners
+  document.getElementById("filterPills").addEventListener("click", (e) => {
+    if (!e.target.classList.contains("pill")) return;
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    e.target.classList.add("active");
+    activeCat = e.target.dataset.cat;
+    renderStandards();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", renderStandards);
+
+  // Chemist's Formulation Bench
+  const inputs = ["inSoftening", "inFlash", "inVoids", "inTSR", "inCure", "inFlat"];
+  function evaluateFormulation() {
+    const softening = Number(document.getElementById("inSoftening").value);
+    const flash = Number(document.getElementById("inFlash").value);
+    const voids = Number(document.getElementById("inVoids").value);
+    const tsr = Number(document.getElementById("inTSR").value);
+    const cure = Number(document.getElementById("inCure").value);
+    const flat = Number(document.getElementById("inFlat").value);
+
+    document.getElementById("valSoftening").textContent = `${softening} °C`;
+    document.getElementById("valFlash").textContent = `${flash} °C`;
+    document.getElementById("valVoids").textContent = `${voids.toFixed(1)} %`;
+    document.getElementById("valTSR").textContent = `${tsr} %`;
+    document.getElementById("valCure").textContent = `${cure} min`;
+    document.getElementById("valFlat").textContent = `${flat} mm`;
+
+    const checks = [
+      {
+        name: "Thermal Rut Resistance (Softening Point)",
+        status: softening >= 65 ? "pass" : softening >= 52 ? "warn" : "fail",
+        note: softening >= 65 ? "Meets PMB / hot-summer pavement range" : softening >= 52 ? "OK for standard C320, may rut under heavy freight" : "Too soft for Australian summer road temps (>60°C)"
+      },
+      {
+        name: "Site Handling Safety (Flash Point — AS 2008)",
+        status: flash >= 250 ? "pass" : flash >= 200 ? "warn" : "fail",
+        note: flash >= 250 ? "Meets ≥250°C bitumen standard" : flash >= 200 ? "Acceptable only for cold/warm-applied systems" : "High fire/VOC risk; check OHS & EPA Vic"
+      },
+      {
+        name: "Water Ingress Sealing (Air Voids — Sec 407)",
+        status: voids >= 3 && voids <= 6 ? "pass" : voids < 3 ? "warn" : "fail",
+        note: voids >= 3 && voids <= 6 ? "Optimal dense-graded void window (3–6%)" : voids < 3 ? "Risk of binder bleeding / flushing under traffic" : "Too porous; water ingress will re-open pothole"
+      },
+      {
+        name: "Moisture / Stripping Resistance (TSR)",
+        status: tsr >= 80 ? "pass" : tsr >= 70 ? "warn" : "fail",
+        note: tsr >= 80 ? "Passes typical ≥80% wet-strength threshold" : tsr >= 70 ? "Marginal; consider anti-stripping amine/silane" : "Fails moisture resistance; rapid stripping risk"
+      },
+      {
+        name: "Field Turnaround (Open-to-Traffic Time)",
+        status: cure <= 60 ? "pass" : cure <= 120 ? "warn" : "fail",
+        note: cure <= 60 ? "Viable for Category 1–2 arterial lane closures" : cure <= 120 ? "Best suited to local council / low-volume roads" : "Too slow for live traffic maintenance crews"
+      },
+      {
+        name: "Finished Ride Quality (Sec 750 Flatness)",
+        status: flat <= 15 ? "pass" : "fail",
+        note: flat <= 15 ? "Within ≤15 mm per 3m straight-edge spec" : "Exceeds 15 mm tolerance; ponding & roughness fail"
+      }
+    ];
+
+    const list = document.getElementById("checkList");
+    list.innerHTML = checks.map(c => `
+      <div class="check-item">
+        <div>
+          <div style="font-weight:600;">${c.name}</div>
+          <div style="font-size:0.78rem;color:var(--muted);">${c.note}</div>
+        </div>
+        <span class="badge badge-${c.status}">${c.status.toUpperCase()}</span>
+      </div>
+    `).join("");
+
+    const passCount = checks.filter(c => c.status === "pass").length;
+    const failCount = checks.filter(c => c.status === "fail").length;
+    const scoreEl = document.getElementById("overallScore");
+    const verdictEl = document.getElementById("overallVerdict");
+
+    scoreEl.textContent = `${passCount}/${checks.length}`;
+    if (failCount === 0 && passCount === checks.length) {
+      scoreEl.style.color = "var(--green)";
+      verdictEl.textContent = "Strong Candidate — Ready for NATA Lab Screening";
+    } else if (failCount === 0) {
+      scoreEl.style.color = "var(--accent-2)";
+      verdictEl.textContent = "Viable with Tweaks — Review Warnings";
+    } else {
+      scoreEl.style.color = "var(--red)";
+      verdictEl.textContent = `Reformulation Needed (${failCount} Spec Failure${failCount > 1 ? "s" : ""})`;
+    }
+  }
+
+  inputs.forEach(id => document.getElementById(id).addEventListener("input", evaluateFormulation));
+
+  function exportSpecsJSON() {
+    const blob = new Blob([JSON.stringify(STANDARDS, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "vic-road-pothole-standards.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  renderStandards();
+  evaluateFormulation();
+</script>
+</body>
+</html>
