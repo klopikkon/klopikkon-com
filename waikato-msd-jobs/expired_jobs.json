@@ -1,7 +1,216 @@
 {
-  "updatedAt": "2026-12-07T19:55:54.229979+00:00",
-  "total": 55,
+  "updatedAt": "2026-12-08T19:56:00.548222+00:00",
+  "total": 73,
   "expiredJobs": [
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30076677",
+      "title": "Receptionist / Office Administrators",
+      "districts": "Hamilton City",
+      "suburbs": "Frankton (Hamilton City)",
+      "category": "Business Admin & Office",
+      "pay": "$25.50 - $30.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076677"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30076338",
+      "title": "Part-Time Facilities Cleaner",
+      "districts": "Hamilton City",
+      "suburbs": "Frankton (Hamilton City)",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076338"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30076700",
+      "title": "Receptionist",
+      "districts": "Hamilton City",
+      "suburbs": "Chartwell",
+      "category": "Business Admin & Office",
+      "pay": "$29.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076700"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30075200",
+      "title": "Caregiver/Support Worker",
+      "districts": "Hamilton City",
+      "suburbs": "Huntington",
+      "category": "Health & Social Care",
+      "pay": "$30.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075200"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30076555",
+      "title": "Front of house Cafe Assistant",
+      "districts": "Waipa District",
+      "suburbs": "Te Awamutu",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076555"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30076302",
+      "title": "Warehouse Forklift Driver",
+      "districts": "Hamilton City",
+      "suburbs": "Te Rapa",
+      "category": "Building & Trades",
+      "pay": "$25.00 - $32.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076302"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30075748",
+      "title": "Dairy Farm Assistant",
+      "districts": "Hauraki District",
+      "suburbs": "Patetonga",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$25.00 - $35.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075748"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30076104",
+      "title": "Dairy Cattle Farm Worker",
+      "districts": "Hauraki District",
+      "suburbs": "",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$24.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076104"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30075931",
+      "title": "Dairy Cattle Farm Worker",
+      "districts": "Hauraki District",
+      "suburbs": "Turua",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$25.00 - $27.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075931"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30075486",
+      "title": "Caregiver",
+      "districts": "Thames-Coromandel District",
+      "suburbs": "Thames",
+      "category": "Health & Social Care",
+      "pay": "$25.90 - $32.23 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075486"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30075427",
+      "title": "Loader Operator / Treatment Plant Operator",
+      "districts": "Taupo District, Rotorua District",
+      "suburbs": "Reporoa",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "$28.00 - $35.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075427"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30075300",
+      "title": "Dairy Farm Assistant",
+      "districts": "Matamata-Piako District",
+      "suburbs": "Te Aroha",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$25.00 - $30.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075300"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30075388",
+      "title": "Assistant Manager",
+      "districts": "Waipa District",
+      "suburbs": "Te Awamutu",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075388"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30075078",
+      "title": "Paint Line Worker (Night Shift)",
+      "districts": "\u014ctorohanga District",
+      "suburbs": "\u014ctorohanga",
+      "category": "Manufacturing & Processing",
+      "pay": "$24.10 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075078"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30075122",
+      "title": "Timber Treatment operator",
+      "districts": "Hauraki District",
+      "suburbs": "Kerepehi",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "$24.00 - $27.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075122"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30074769",
+      "title": "Assistant Manager",
+      "districts": "\u014ctorohanga District",
+      "suburbs": "\u014ctorohanga",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$26.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074769"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30074841",
+      "title": "Water Reticulation Technician / Plumbers Assistant",
+      "districts": "Hamilton City",
+      "suburbs": "",
+      "category": "Building & Trades",
+      "pay": "$27.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074841"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30074665",
+      "title": "Pig Farm Worker (Stockperson)",
+      "districts": "\u014ctorohanga District",
+      "suburbs": "\u014ctorohanga",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074665"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-09",
+      "vacancyId": "30074565",
+      "title": "Pizza Cook",
+      "districts": "Thames-Coromandel District",
+      "suburbs": "Whitianga",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074565"
+    },
     {
       "day": "Tuesday",
       "expiredDate": "2026-12-08",
@@ -34,17 +243,6 @@
       "category": "Transport Logistics & Warehousing",
       "pay": "$33.00 - $37.00 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075118"
-    },
-    {
-      "day": "Tuesday",
-      "expiredDate": "2026-12-08",
-      "vacancyId": "30076476",
-      "title": "Tow Truck Driver",
-      "districts": "Hamilton City",
-      "suburbs": "Riverlea (Hamilton City)",
-      "category": "Transport Logistics & Warehousing",
-      "pay": "$25.00 - $28.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076476"
     },
     {
       "day": "Tuesday",
