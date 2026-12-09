@@ -1,7 +1,84 @@
 {
-  "updatedAt": "2026-12-08T19:56:00.548222+00:00",
-  "total": 73,
+  "updatedAt": "2026-12-09T19:55:55.791020+00:00",
+  "total": 78,
   "expiredJobs": [
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-10",
+      "vacancyId": "30076599",
+      "title": "General Engineer / Welder Fabricator",
+      "districts": "Waipa District",
+      "suburbs": "Te Awamutu",
+      "category": "Building & Trades",
+      "pay": "$25.00 - $35.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076599"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-10",
+      "vacancyId": "30076566",
+      "title": "Administrator",
+      "districts": "Matamata-Piako District",
+      "suburbs": "Matamata",
+      "category": "Business Admin & Office",
+      "pay": "$28.50 - $32.84 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076566"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-10",
+      "vacancyId": "30076457",
+      "title": "Territory Merchandising Representative",
+      "districts": "Hamilton City",
+      "suburbs": "Te Rapa",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076457"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-10",
+      "vacancyId": "30076380",
+      "title": "Skilled Labourer",
+      "districts": "Hamilton City",
+      "suburbs": "Melville",
+      "category": "Building & Trades",
+      "pay": "$25.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076380"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-10",
+      "vacancyId": "30076106",
+      "title": "Tractor / Delivery Driver",
+      "districts": "Western Bay of Plenty District, Hauraki District, Whakatane District, Tauranga City",
+      "suburbs": "Tauranga, Paengaroa, Te Puna, Edgecumbe, Waihi, Katikati, Pongakawa, Te Puke",
+      "category": "Manufacturing & Processing",
+      "pay": "$28.00 - $32.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076106"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-10",
+      "vacancyId": "30076128",
+      "title": "Farm Assistant",
+      "districts": "Waipa District",
+      "suburbs": "Te Awamutu",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$26.00 - $28.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076128"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-10",
+      "vacancyId": "30075088",
+      "title": "Kiwifruit Packhouse Workers",
+      "districts": "Hauraki District",
+      "suburbs": "",
+      "category": "Manufacturing & Processing",
+      "pay": "$26.35 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075088"
+    },
     {
       "day": "Wednesday",
       "expiredDate": "2026-12-09",
@@ -45,17 +122,6 @@
       "category": "Health & Social Care",
       "pay": "$30.00 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075200"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-09",
-      "vacancyId": "30076555",
-      "title": "Front of house Cafe Assistant",
-      "districts": "Waipa District",
-      "suburbs": "Te Awamutu",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076555"
     },
     {
       "day": "Wednesday",
@@ -210,17 +276,6 @@
       "category": "Retail, Hospitality & Tourism",
       "pay": "$23.95 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074565"
-    },
-    {
-      "day": "Tuesday",
-      "expiredDate": "2026-12-08",
-      "vacancyId": "30075953",
-      "title": "Medical Receptionist",
-      "districts": "Hamilton City",
-      "suburbs": "Hamilton Central",
-      "category": "Business Admin & Office",
-      "pay": "$27.00 - $28.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075953"
     },
     {
       "day": "Tuesday",
