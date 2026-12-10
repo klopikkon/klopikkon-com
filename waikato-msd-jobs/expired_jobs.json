@@ -1,7 +1,139 @@
 {
-  "updatedAt": "2026-12-09T19:55:55.791020+00:00",
-  "total": 78,
+  "updatedAt": "2026-12-10T19:55:55.767438+00:00",
+  "total": 89,
   "expiredJobs": [
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30076816",
+      "title": "Storeman Driver",
+      "districts": "Hamilton City",
+      "suburbs": "",
+      "category": "Manufacturing & Processing",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076816"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30076874",
+      "title": "Learning Assistant",
+      "districts": "Hamilton City",
+      "suburbs": "Hamilton Central",
+      "category": "Education & Training",
+      "pay": "$26.00 - $33.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076874"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30075953",
+      "title": "Medical Receptionist",
+      "districts": "Hamilton City",
+      "suburbs": "Hamilton Central",
+      "category": "Business Admin & Office",
+      "pay": "$27.00 - $28.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075953"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30076476",
+      "title": "Tow Truck Driver",
+      "districts": "Hamilton City",
+      "suburbs": "Riverlea (Hamilton City)",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "$25.00 - $28.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076476"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30076607",
+      "title": "Dairy Farm Assistant",
+      "districts": "Waipa District",
+      "suburbs": "Pukeatua",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$25.00 - $35.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076607"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30076252",
+      "title": "Lawn Mowing Operator",
+      "districts": "Thames-Coromandel District",
+      "suburbs": "Whangamat\u0101",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076252"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30075364",
+      "title": "Storeperson",
+      "districts": "Waikato District",
+      "suburbs": "Tuakau",
+      "category": "Manufacturing & Processing",
+      "pay": "$26.00 - $28.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075364"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30075958",
+      "title": "Dairy Farm Assistant",
+      "districts": "Matamata-Piako District",
+      "suburbs": "Manawaru",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$48,880.00 (Annual Salary)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075958"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30076008",
+      "title": "Workshop Assistant",
+      "districts": "Waikato District",
+      "suburbs": "Newstead",
+      "category": "Building & Trades",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076008"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30075978",
+      "title": "Class 2 Driver - Green Waste Collection",
+      "districts": "Hamilton City",
+      "suburbs": "",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "$30.00 - $32.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075978"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30075786",
+      "title": "Dairy Farm Assistant",
+      "districts": "Waipa District",
+      "suburbs": "Karamu (Waipa District)",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$72,000.00 - $75,000.00 (Annual Salary)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075786"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-11",
+      "vacancyId": "30075060",
+      "title": "Accommodation Cleaner and Set Up",
+      "districts": "Western Bay of Plenty District, Hauraki District",
+      "suburbs": "Katikati",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$26.35 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075060"
+    },
     {
       "day": "Thursday",
       "expiredDate": "2026-12-10",
@@ -67,17 +199,6 @@
       "category": "Seasonal & Outdoor Work",
       "pay": "$26.00 - $28.00 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076128"
-    },
-    {
-      "day": "Thursday",
-      "expiredDate": "2026-12-10",
-      "vacancyId": "30075088",
-      "title": "Kiwifruit Packhouse Workers",
-      "districts": "Hauraki District",
-      "suburbs": "",
-      "category": "Manufacturing & Processing",
-      "pay": "$26.35 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075088"
     },
     {
       "day": "Wednesday",
