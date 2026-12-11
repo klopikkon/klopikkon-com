@@ -1,7 +1,84 @@
 {
-  "updatedAt": "2026-12-10T19:55:55.767438+00:00",
-  "total": 89,
+  "updatedAt": "2026-12-11T19:55:57.276668+00:00",
+  "total": 96,
   "expiredJobs": [
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-12",
+      "vacancyId": "30076555",
+      "title": "Front of house Cafe Assistant",
+      "districts": "Waipa District",
+      "suburbs": "Te Awamutu",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076555"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-12",
+      "vacancyId": "30076825",
+      "title": "Night Production Warehouse Operator",
+      "districts": "Hamilton City",
+      "suburbs": "Melville",
+      "category": "Business Admin & Office",
+      "pay": "$32.09 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076825"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-12",
+      "vacancyId": "30076234",
+      "title": "Aged Care Assistant",
+      "districts": "Hauraki District",
+      "suburbs": "Waihi",
+      "category": "Health & Social Care",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076234"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-12",
+      "vacancyId": "30075899",
+      "title": "Class 5 Curtainside Linehaul Driver",
+      "districts": "Hamilton City",
+      "suburbs": "Te Rapa",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "$30.00 - $35.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075899"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-12",
+      "vacancyId": "30075621",
+      "title": "Kitchen Team Member - TAUPO",
+      "districts": "Taupo District",
+      "suburbs": "Taup\u014d",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075621"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-12",
+      "vacancyId": "30075031",
+      "title": "Chilled & Frozen Manager",
+      "districts": "Waikato District",
+      "suburbs": "Raglan",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075031"
+    },
+    {
+      "day": "Saturday",
+      "expiredDate": "2026-12-12",
+      "vacancyId": "30072817",
+      "title": "Retail Assistant",
+      "districts": "Waikato District",
+      "suburbs": "Raglan",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30072817"
+    },
     {
       "day": "Friday",
       "expiredDate": "2026-12-11",
