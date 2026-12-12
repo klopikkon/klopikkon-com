@@ -63,6 +63,7 @@
     .brand-badge {
       width: 40px;
       height: 40px;
+      flex-shrink: 0;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--accent), var(--purple));
       display: grid;
@@ -224,7 +225,7 @@
     /* Standards Grid */
     .standards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 1rem;
     }
 
@@ -236,6 +237,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
+      min-width: 0;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
@@ -342,6 +344,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.35rem;
+      min-width: 0;
     }
 
     .slider-group {
@@ -419,7 +422,24 @@
     }
 
     /* RMC Table */
-    .table-wrap { overflow-x: auto; }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+    .scroll-hint {
+      display: none;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+    @media (max-width: 720px) {
+      .header-inner { padding: 0.85rem 1rem; }
+      main { padding: 1rem; gap: 1.25rem; }
+      .panel { padding: 1rem; }
+      .search-input { min-width: 0; width: 100%; }
+      .scroll-hint { display: block; }
+    }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -570,7 +590,7 @@
       <div class="step" style="background:var(--surface-2);">
         <div class="step-num" style="color:var(--accent-2);">FREE VIC LIBRARY ACCESS</div>
         <h3>State Library Victoria (SLV)</h3>
-        <p style="margin-bottom:0.65rem;">Free Victorian library membership gives database access to Australian Standards—no \$200+ PDF fees required.</p>
+        <p style="margin-bottom:0.65rem;">Free Victorian library membership gives database access to Australian Standards—no $200+ PDF fees required.</p>
         <a href="https://www.slv.vic.gov.au/" target="_blank" rel="noopener" style="font-size:0.82rem;font-weight:700;">Open State Library VIC ↗</a>
       </div>
     </div>
@@ -581,6 +601,7 @@
         <p style="font-size:0.82rem;">Key target ranges summarized for early-stage formulation—no paywalled PDF needed to start benchtop screening.</p>
       </div>
     </div>
+    <div class="scroll-hint">↔ Swipe table horizontally to view all columns</div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -748,6 +769,7 @@
         <p>Typical intervention triggers and response windows under the Road Management Act 2004 framework.</p>
       </div>
     </div>
+    <div class="scroll-hint">↔ Swipe table horizontally to view all columns</div>
     <div class="table-wrap">
       <table>
         <thead>

@@ -106,8 +106,9 @@ function fmtUpdated(iso){
     return "Updated " + d.toLocaleString("en-AU", {
       timeZone: "Australia/Sydney",
       weekday: "short", day: "numeric", month: "short",
-      hour: "numeric", minute: "2-digit", hour12: true
-    }) + " AEST";
+      hour: "numeric", minute: "2-digit", hour12: true,
+      timeZoneName: "short"
+    });
   }catch(e){
     return "Updated " + iso;
   }
@@ -119,8 +120,10 @@ function fillCard(prefix, block){
   $(prefix + "-used").textContent = b.used_display || "—";
   $(prefix + "-period").textContent = b.period || "—";
   $(prefix + "-limit").textContent = b.limit_display ? ("Limit · " + b.limit_display) : "Limit —";
-  const reset = b.reset_display || "—";
-  $(prefix + "-reset").textContent = /AEST/i.test(reset) ? reset : ("Reset · " + reset + " AEST");
+  const reset = b.reset_display || "";
+  $(prefix + "-reset").textContent = !reset
+    ? "Reset —"
+    : (/AE[SD]T/i.test(reset) ? reset : ("Reset · " + reset));
   $(prefix + "-uses").textContent = b.uses || "—";
   const bar = $(prefix + "-bar");
   const fill = $(prefix + "-bar-fill");

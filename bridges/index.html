@@ -132,9 +132,9 @@
   <!-- ====================================================================== -->
   <!-- TOP PRESENTATION CHROME                                                -->
   <!-- ====================================================================== -->
-  <header id="deckChrome" class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-4 py-2.5">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
+  <header id="deckChrome" class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-3 sm:px-4 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
         <div class="w-7 h-7 rounded-md bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
           BS
         </div>
@@ -145,10 +145,10 @@
       </div>
 
       <!-- Progress Dots -->
-      <div id="topDots" class="hidden md:flex items-center gap-1.5"></div>
+      <div id="topDots" class="hidden lg:flex items-center gap-1.5"></div>
 
       <!-- Actions -->
-      <div class="flex items-center gap-1.5 shrink-0 text-xs flex-wrap">
+      <div class="flex items-center gap-1.5 text-xs flex-wrap">
         <button id="mfgDemoBtn" class="px-2.5 py-1 rounded border border-sky-500/50 bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 font-medium cursor-pointer" title="Watch 5-Step Design &amp; Build Video">
           ▶ Design &amp; Build
         </button>
@@ -184,9 +184,9 @@
       <!-- SLIDE 1: COVER / EXECUTIVE SUMMARY                                 -->
       <!-- ================================================================== -->
       <section class="slide active flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-sm p-7 md:p-10 min-h-[560px]" data-title="Executive Overview">
-        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] border-b border-[var(--border)] pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] border-b border-[var(--border)] pb-3">
           <span class="font-mono uppercase tracking-wider text-emerald-600 font-semibold">Technical Concept &amp; Modular Options Proposal</span>
-          <span class="font-mono">VICTORIA · REGIONAL INFRASTRUCTURE · 01 / 11</span>
+          <span class="font-mono whitespace-nowrap shrink-0">VICTORIA · REGIONAL INFRASTRUCTURE · 01 / 11</span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-6">
@@ -1393,12 +1393,12 @@
   <!-- SLIDE OVERVIEW MODAL                                                   -->
   <!-- ====================================================================== -->
   <div id="overviewModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 shadow-xl">
+    <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
         <h3 class="text-sm font-bold text-[var(--foreground)]">Jump to Slide</h3>
-        <button id="closeModal" class="px-2 py-0.5 rounded border border-[var(--border)] text-xs cursor-pointer">Close (Esc)</button>
+        <button id="closeModal" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer">✕ Close (Esc)</button>
       </div>
-      <div id="overviewGrid" class="grid grid-cols-2 gap-2 text-xs"></div>
+      <div id="overviewGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
     </div>
   </div>
 
@@ -1454,6 +1454,7 @@
     });
     document.getElementById('overviewBtn').addEventListener('click', () => overviewModal.classList.remove('hidden'));
     document.getElementById('closeModal').addEventListener('click', () => overviewModal.classList.add('hidden'));
+    overviewModal.addEventListener('click', (e) => { if (e.target === overviewModal) overviewModal.classList.add('hidden'); });
     document.getElementById('printBtn').addEventListener('click', () => window.print());
     document.getElementById('fsBtn').addEventListener('click', () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
@@ -1592,6 +1593,7 @@
     document.getElementById("installDemoBtn").addEventListener("click", () => openDemo("install_demo.html?v=3", "5-Step Council Crew Bridge Installation Guide"));
     document.getElementById("fieldDemoBtn").addEventListener("click", () => openDemo("field_demo.html?v=3", "6-Scene Field Survival, Flood Protection & 100 km/h Drive-Over Demo"));
     document.getElementById("closeDemoModal").addEventListener("click", closeDemo);
+    demoModal.addEventListener("click", (e) => { if (e.target === demoModal) closeDemo(); });
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDemo(); });
 
     const themeBtn = document.getElementById("themeBtn");
