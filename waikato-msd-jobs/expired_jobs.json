@@ -1,7 +1,117 @@
 {
-  "updatedAt": "2026-12-13T19:55:54.047731+00:00",
-  "total": 96,
+  "updatedAt": "2026-12-14T19:55:54.194392+00:00",
+  "total": 100,
   "expiredJobs": [
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-15",
+      "vacancyId": "30076828",
+      "title": "Barista",
+      "districts": "Hamilton City",
+      "suburbs": "",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$24.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076828"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-15",
+      "vacancyId": "30075088",
+      "title": "Kiwifruit Packhouse Workers",
+      "districts": "Hauraki District",
+      "suburbs": "",
+      "category": "Manufacturing & Processing",
+      "pay": "$26.35 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075088"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-15",
+      "vacancyId": "30076812",
+      "title": "Hospital Orderly",
+      "districts": "Hamilton City",
+      "suburbs": "Hamilton Central",
+      "category": "Health & Social Care",
+      "pay": "$29.90 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076812"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-15",
+      "vacancyId": "30076832",
+      "title": "Handyman",
+      "districts": "Hamilton City",
+      "suburbs": "Pukete",
+      "category": "Building & Trades",
+      "pay": "$25.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076832"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-15",
+      "vacancyId": "30076627",
+      "title": "Motor Vehicle Sales Assistant",
+      "districts": "Hamilton City",
+      "suburbs": "Frankton (Hamilton City)",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$24.00 - $27.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076627"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-15",
+      "vacancyId": "30076636",
+      "title": "Dairy Farm Assistant",
+      "districts": "Hauraki District",
+      "suburbs": "Kerepehi",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$64,896.00 (Annual Salary)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076636"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-15",
+      "vacancyId": "30075945",
+      "title": "Carnival Ride Operator",
+      "districts": "Waikato District",
+      "suburbs": "Ng\u0101ruaw\u0101hia",
+      "category": "Building & Trades",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075945"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-15",
+      "vacancyId": "30075617",
+      "title": "Class 5 Truck Driver",
+      "districts": "Hamilton City",
+      "suburbs": "Burbush",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "$30.00 - $35.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075617"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-15",
+      "vacancyId": "30075666",
+      "title": "Aged or Disable Carer",
+      "districts": "Hamilton City",
+      "suburbs": "",
+      "category": "Health & Social Care",
+      "pay": "$28.58 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075666"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-15",
+      "vacancyId": "30073346",
+      "title": "Class 5 Truck Drivers (Taupo-based)",
+      "districts": "Taupo District",
+      "suburbs": "Taup\u014d",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "$30.00 - $32.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073346"
+    },
     {
       "day": "Saturday",
       "expiredDate": "2026-12-12",
@@ -221,17 +331,6 @@
       "category": "Building & Trades",
       "pay": "$25.00 - $35.00 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076599"
-    },
-    {
-      "day": "Thursday",
-      "expiredDate": "2026-12-10",
-      "vacancyId": "30076566",
-      "title": "Administrator",
-      "districts": "Matamata-Piako District",
-      "suburbs": "Matamata",
-      "category": "Business Admin & Office",
-      "pay": "$28.50 - $32.84 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076566"
     },
     {
       "day": "Thursday",
@@ -1002,61 +1101,6 @@
       "category": "Seasonal & Outdoor Work",
       "pay": "$28.00 - $30.00 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074589"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30074493",
-      "title": "Junior Pool Builder & Service Technician (Taupo)",
-      "districts": "Taupo District",
-      "suburbs": "",
-      "category": "Building & Trades",
-      "pay": "$25.00 - $29.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074493"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30073863",
-      "title": "Duty Manager",
-      "districts": "Hamilton City",
-      "suburbs": "Hamilton Central",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "$25.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073863"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30072892",
-      "title": "Casual Weighbridge Operator / Customer Service Assistant",
-      "districts": "South Waikato District",
-      "suburbs": "Kinleith",
-      "category": "Transport Logistics & Warehousing",
-      "pay": "$23.95 - $26.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30072892"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30072592",
-      "title": "Class 5 delivery driver",
-      "districts": "South Waikato District",
-      "suburbs": "Put\u0101ruru",
-      "category": "Transport Logistics & Warehousing",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30072592"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30070832",
-      "title": "Youth Programme Support Worker (Kaimahi Tautoko)",
-      "districts": "South Waikato District",
-      "suburbs": "Tokoroa",
-      "category": "Health & Social Care",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30070832"
     }
   ]
 }
