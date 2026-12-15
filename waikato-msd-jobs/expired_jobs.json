@@ -1,7 +1,84 @@
 {
-  "updatedAt": "2026-12-14T19:55:54.194392+00:00",
+  "updatedAt": "2026-12-15T19:55:53.482560+00:00",
   "total": 100,
   "expiredJobs": [
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-16",
+      "vacancyId": "30077073",
+      "title": "Farm Team Assistant",
+      "districts": "South Waikato District",
+      "suburbs": "Tokoroa",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$60,000.00 - $65,000.00 (Annual Salary)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077073"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-16",
+      "vacancyId": "30076986",
+      "title": "Executive Office Administrator",
+      "districts": "Hamilton City",
+      "suburbs": "Frankton (Hamilton City)",
+      "category": "Business Admin & Office",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076986"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-16",
+      "vacancyId": "30076715",
+      "title": "Hydro Excavation Truck Operator",
+      "districts": "Hamilton City",
+      "suburbs": "Frankton (Hamilton City)",
+      "category": "Manufacturing & Processing",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076715"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-16",
+      "vacancyId": "30076187",
+      "title": "Crew Member",
+      "districts": "Matamata-Piako District",
+      "suburbs": "Matamata",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$24.05 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076187"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-16",
+      "vacancyId": "30075807",
+      "title": "Experienced Tractor Driver",
+      "districts": "Waipa District",
+      "suburbs": "Te Pahu",
+      "category": "Manufacturing & Processing",
+      "pay": "$30.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075807"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-16",
+      "vacancyId": "30074886",
+      "title": "qualified Painter",
+      "districts": "South Waikato District",
+      "suburbs": "Tokoroa",
+      "category": "Building & Trades",
+      "pay": "$25.00 - $35.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074886"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-16",
+      "vacancyId": "30073587",
+      "title": "Facilities Cleaner for Kawhia Area",
+      "districts": "\u014ctorohanga District",
+      "suburbs": "Kawhia",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073587"
+    },
     {
       "day": "Tuesday",
       "expiredDate": "2026-12-15",
@@ -34,17 +111,6 @@
       "category": "Health & Social Care",
       "pay": "$29.90 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076812"
-    },
-    {
-      "day": "Tuesday",
-      "expiredDate": "2026-12-15",
-      "vacancyId": "30076832",
-      "title": "Handyman",
-      "districts": "Hamilton City",
-      "suburbs": "Pukete",
-      "category": "Building & Trades",
-      "pay": "$25.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076832"
     },
     {
       "day": "Tuesday",
@@ -885,17 +951,6 @@
     {
       "day": "Thursday",
       "expiredDate": "2026-12-03",
-      "vacancyId": "30073321",
-      "title": "Strawberry Pickers / General Orchard Hand",
-      "districts": "Franklin District, Waikato District",
-      "suburbs": "Tuakau",
-      "category": "Seasonal & Outdoor Work",
-      "pay": "$23.95 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073321"
-    },
-    {
-      "day": "Thursday",
-      "expiredDate": "2026-12-03",
       "vacancyId": "30073548",
       "title": "Front of House Wait Staff",
       "districts": "Hamilton City",
@@ -1046,61 +1101,6 @@
       "category": "Building & Trades",
       "pay": "To be discussed",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075930"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30075875",
-      "title": "Summer Cafe Runner / Dish Hand",
-      "districts": "Thames-Coromandel District",
-      "suburbs": "Thames",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075875"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30073355",
-      "title": "Restaurant Duty Manager",
-      "districts": "Waipa District",
-      "suburbs": "Cambridge",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073355"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30075534",
-      "title": "Support Worker - Various Positions",
-      "districts": "Hamilton City",
-      "suburbs": "",
-      "category": "Health & Social Care",
-      "pay": "$24.32 - $29.68 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075534"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30074992",
-      "title": "General Labourer/Yard Person - Part time",
-      "districts": "Waikato District",
-      "suburbs": "Raglan",
-      "category": "Building & Trades",
-      "pay": "$25.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074992"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-02",
-      "vacancyId": "30074589",
-      "title": "Dairy Farm Assistant (Mangakino)",
-      "districts": "Taupo District, South Waikato District",
-      "suburbs": "Mangakino",
-      "category": "Seasonal & Outdoor Work",
-      "pay": "$28.00 - $30.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074589"
     }
   ]
 }
