@@ -1,7 +1,40 @@
 {
-  "updatedAt": "2026-12-16T19:55:57.533460+00:00",
+  "updatedAt": "2026-12-17T19:56:13.353561+00:00",
   "total": 100,
   "expiredJobs": [
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-18",
+      "vacancyId": "30077342",
+      "title": "Mental Health Support Worker",
+      "districts": "Hamilton City",
+      "suburbs": "Hamilton East",
+      "category": "Health & Social Care",
+      "pay": "$25.05 - $32.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077342"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-18",
+      "vacancyId": "30076832",
+      "title": "Handyman",
+      "districts": "Hamilton City",
+      "suburbs": "Pukete",
+      "category": "Building & Trades",
+      "pay": "$25.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076832"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-18",
+      "vacancyId": "30075248",
+      "title": "Meat Processing Workers (Benneydale)",
+      "districts": "Waitomo District",
+      "suburbs": "Maniaiti / Benneydale",
+      "category": "Manufacturing & Processing",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075248"
+    },
     {
       "day": "Thursday",
       "expiredDate": "2026-12-17",
@@ -1068,39 +1101,6 @@
       "category": "Building & Trades",
       "pay": "$24.00 - $32.00 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075959"
-    },
-    {
-      "day": "Thursday",
-      "expiredDate": "2026-12-03",
-      "vacancyId": "30074742",
-      "title": "Yard Team Member",
-      "districts": "Hamilton City",
-      "suburbs": "Te Rapa",
-      "category": "Manufacturing & Processing",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074742"
-    },
-    {
-      "day": "Thursday",
-      "expiredDate": "2026-12-03",
-      "vacancyId": "30074246",
-      "title": "Duty Manager- 6 Month Fixed",
-      "districts": "Waikato District",
-      "suburbs": "Horsham Downs",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "$25.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074246"
-    },
-    {
-      "day": "Thursday",
-      "expiredDate": "2026-12-03",
-      "vacancyId": "30075467",
-      "title": "class 5 truck driver and trailer ( wood chip)",
-      "districts": "South Waikato District",
-      "suburbs": "Tokoroa",
-      "category": "Transport Logistics & Warehousing",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075467"
     }
   ]
 }
