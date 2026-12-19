@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
@@ -40,7 +40,18 @@
       <a href="#borons">Organoborons</a>
       <a href="#not-found-pegs">Not found</a>
     </nav>
-    <div class="note">Lipids <a href="https://www.amtechpl.com/wp-content/uploads/2026/08/AMT-Lipids-20260826.pdf">26 Aug 2026</a> · PEGs <a href="https://www.amtechpl.com/wp-content/uploads/2026/09/AMT-PEG-Reagents-and-Linkers-Catalogue-List-20260903.pdf">3 Sep 2026</a> · Dyes <a href="https://www.amtechpl.com/wp-content/uploads/2026/01/AMT-FluorophoresDyes-Catalogue-List-2026.pdf">2026</a> · Borons <a href="https://www.amtechpl.com/wp-content/uploads/2026/04/AMT-Organoboron-Compounds-List-20260421.pdf">21 Apr 2026</a>. Rules: <a href="/amt/INSTRUCTIONS.md">every SKU gets a breakdown</a>.</div>
+    <div class="note">Lipids <a href="https://www.amtechpl.com/wp-content/uploads/2026/08/AMT-Lipids-20260826.pdf">26 Aug 2026</a> · PEGs <a href="https://www.amtechpl.com/wp-content/uploads/2026/09/AMT-PEG-Reagents-and-Linkers-Catalogue-List-20260903.pdf">3 Sep 2026</a> · Dyes <a href="https://www.amtechpl.com/wp-content/uploads/2026/01/AMT-FluorophoresDyes-Catalogue-List-2026.pdf">2026</a> · Borons <a href="https://www.amtechpl.com/wp-content/uploads/2026/04/AMT-Organoboron-Compounds-List-20260421.pdf">21 Apr 2026</a>. <strong>Spot-check 19 Dec 2026:</strong> all 4 source PDFs unchanged; sampled wins confirmed (<code>ALC-0315</code>, <code>SM-102</code>, <code>m-PEG5-mesylate</code>, <code>Phenyl MIDA</code>, <code>BODIPY 493/503 acid</code>, <code>2-Phenyl-Bdan</code>). Rules: <a href="/amt/INSTRUCTIONS.md">every SKU gets a breakdown</a>.</div>
+    <div id="stats-bar" class="stats-grid" aria-live="polite"></div>
+    <div class="filter-bar" role="search">
+      <input id="sku-search" class="filter-input" type="search" placeholder="Filter by product, CAS, SKU, or competitor…" aria-label="Filter products">
+      <div class="filter-pills" role="group" aria-label="Filter by status">
+        <button type="button" class="filter-btn is-active" data-status="all">All</button>
+        <button type="button" class="filter-btn" data-status="win">AMT #1</button>
+        <button type="button" class="filter-btn" data-status="lose">Dearer</button>
+        <button type="button" class="filter-btn" data-status="split">Split / not found</button>
+      </div>
+      <span id="filter-count" class="filter-count">Loading…</span>
+    </div>
     <div id="mount-lipids" data-src="fragments/lipids.html"></div>
     <div id="mount-pegs" data-src="fragments/pegs-1.html"></div>
     <div id="mount-pegs-more" data-src="fragments/pegs-2.html"></div>
@@ -92,6 +103,65 @@
       }).then(function (html) {
         el.outerHTML = html;
       });
+    })).then(function () {
+      var main = document.getElementById("ranking-main");
+      var allRows = Array.prototype.slice.call(main.querySelectorAll("tbody tr"));
+      var counts = { total: allRows.length, win: 0, lose: 0, split: 0 };
+      allRows.forEach(function (tr) {
+        if (tr.classList.contains("row-win")) counts.win++;
+        else if (tr.classList.contains("row-lose")) counts.lose++;
+        else counts.split++;
+      });
+      var h2h = counts.win + counts.lose;
+      var winPct = h2h ? Math.round((counts.win / h2h) * 100) : 0;
+
+      var statsEl = document.getElementById("stats-bar");
+      if (statsEl) {
+        statsEl.innerHTML =
+          '<div class="stat-card"><div class="stat-label">Total SKUs</div><div class="stat-value">' + counts.total + '</div></div>' +
+          '<div class="stat-card stat-win"><div class="stat-label">AMT #1</div><div class="stat-value">' + counts.win + '</div></div>' +
+          '<div class="stat-card stat-lose"><div class="stat-label">AMT dearer</div><div class="stat-value">' + counts.lose + '</div></div>' +
+          '<div class="stat-card stat-split"><div class="stat-label">Split / not found</div><div class="stat-value">' + counts.split + '</div></div>' +
+          '<div class="stat-card stat-win"><div class="stat-label">Head-to-head win</div><div class="stat-value">' + winPct + '%</div></div>';
+      }
+
+      var searchEl = document.getElementById("sku-search");
+      var countEl = document.getElementById("filter-count");
+      var btns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+      var activeStatus = "all";
+
+      function applyFilter() {
+        var q = (searchEl.value || "").trim().toLowerCase();
+        var shown = 0;
+        allRows.forEach(function (tr) {
+          var statusOk =
+            activeStatus === "all" ||
+            (activeStatus === "win" && tr.classList.contains("row-win")) ||
+            (activeStatus === "lose" && tr.classList.contains("row-lose")) ||
+            (activeStatus === "split" && !tr.classList.contains("row-win") && !tr.classList.contains("row-lose"));
+          var textOk = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+          var show = statusOk && textOk;
+          tr.classList.toggle("is-hidden", !show);
+          if (show) shown++;
+        });
+        var folds = Array.prototype.slice.call(main.querySelectorAll("details.not-found-fold"));
+        folds.forEach(function (d) {
+          var visibleInFold = d.querySelectorAll("tbody tr:not(.is-hidden)").length;
+          if (q && visibleInFold > 0) d.open = true;
+        });
+        countEl.textContent = shown === counts.total ? counts.total + " rows" : shown + " / " + counts.total + " rows";
+      }
+
+      searchEl.addEventListener("input", applyFilter);
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          btns.forEach(function (x) { x.classList.remove("is-active"); });
+          b.classList.add("is-active");
+          activeStatus = b.getAttribute("data-status");
+          applyFilter();
+        });
+      });
+      applyFilter();
     })).catch(function (err) {
       var p = document.createElement("p");
       p.className = "meta";
