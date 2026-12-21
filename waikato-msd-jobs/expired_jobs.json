@@ -1,7 +1,62 @@
 {
-  "updatedAt": "2026-12-20T19:56:00.526204+00:00",
+  "updatedAt": "2026-12-21T19:55:56.676188+00:00",
   "total": 100,
   "expiredJobs": [
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-22",
+      "vacancyId": "30077390",
+      "title": "Part-Time Administration & Accounts Roles",
+      "districts": "Hamilton City",
+      "suburbs": "",
+      "category": "Business Admin & Office",
+      "pay": "$23.95 - $28.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077390"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-22",
+      "vacancyId": "30077341",
+      "title": "Commercial Cleaner",
+      "districts": "Hamilton City",
+      "suburbs": "Te Rapa",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$24.00 - $30.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077341"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-22",
+      "vacancyId": "30076551",
+      "title": "Mushroom Grower",
+      "districts": "Waikato District",
+      "suburbs": "Mercer",
+      "category": "Manufacturing & Processing",
+      "pay": "$25.00 - $35.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076551"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-22",
+      "vacancyId": "30073321",
+      "title": "Strawberry Pickers / General Orchard Hand",
+      "districts": "Franklin District, Waikato District",
+      "suburbs": "Tuakau",
+      "category": "Seasonal & Outdoor Work",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073321"
+    },
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-22",
+      "vacancyId": "30075508",
+      "title": "Landscape Labourer",
+      "districts": "Hamilton City",
+      "suburbs": "Frankton (Hamilton City)",
+      "category": "Building & Trades",
+      "pay": "$25.00 - $32.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075508"
+    },
     {
       "day": "Saturday",
       "expiredDate": "2026-12-19",
@@ -38,17 +93,6 @@
     {
       "day": "Saturday",
       "expiredDate": "2026-12-19",
-      "vacancyId": "30076971",
-      "title": "Dairy Farm Assistant",
-      "districts": "Matamata-Piako District",
-      "suburbs": "Te Aroha",
-      "category": "Seasonal & Outdoor Work",
-      "pay": "$25.00 - $35.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076971"
-    },
-    {
-      "day": "Saturday",
-      "expiredDate": "2026-12-19",
       "vacancyId": "30076843",
       "title": "Production Line Worker",
       "districts": "Hauraki District",
@@ -56,17 +100,6 @@
       "category": "Manufacturing & Processing",
       "pay": "$23.95 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076843"
-    },
-    {
-      "day": "Saturday",
-      "expiredDate": "2026-12-19",
-      "vacancyId": "30076653",
-      "title": "Delivery Driver - Horotiu",
-      "districts": "Waikato District",
-      "suburbs": "Horotiu",
-      "category": "Transport Logistics & Warehousing",
-      "pay": "$26.00 - $30.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076653"
     },
     {
       "day": "Saturday",
@@ -89,17 +122,6 @@
       "category": "Manufacturing & Processing",
       "pay": "$24.00 - $28.00 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076664"
-    },
-    {
-      "day": "Saturday",
-      "expiredDate": "2026-12-19",
-      "vacancyId": "30076278",
-      "title": "Farm Assistant",
-      "districts": "Waipa District",
-      "suburbs": "Te Awamutu",
-      "category": "Seasonal & Outdoor Work",
-      "pay": "$65,000.00 - $80,000.00 (Annual Salary)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076278"
     },
     {
       "day": "Saturday",
@@ -1079,28 +1101,6 @@
       "category": "Business Admin & Office",
       "pay": "$23.95 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075224"
-    },
-    {
-      "day": "Saturday",
-      "expiredDate": "2026-12-05",
-      "vacancyId": "30074744",
-      "title": "Fast Food Cook - Fish and Chips",
-      "districts": "Waikato District",
-      "suburbs": "Huntly",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "$24.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074744"
-    },
-    {
-      "day": "Saturday",
-      "expiredDate": "2026-12-05",
-      "vacancyId": "30076299",
-      "title": "Cafe Worker",
-      "districts": "Hamilton City",
-      "suburbs": "Te Rapa",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "$23.95 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076299"
     }
   ]
 }
