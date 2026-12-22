@@ -1,7 +1,106 @@
 {
-  "updatedAt": "2026-12-21T19:55:56.676188+00:00",
+  "updatedAt": "2026-12-22T19:56:03.028042+00:00",
   "total": 100,
   "expiredJobs": [
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-23",
+      "vacancyId": "30077527",
+      "title": "Op Shop Retail Sales Assistant",
+      "districts": "Taupo District",
+      "suburbs": "Taup\u014d",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077527"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-23",
+      "vacancyId": "30076912",
+      "title": "Class 2 Delivery Driver & Loader",
+      "districts": "Hamilton City",
+      "suburbs": "Burbush",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "$27.00 - $30.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076912"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-23",
+      "vacancyId": "30076590",
+      "title": "Meat Process Workers",
+      "districts": "Waikato District",
+      "suburbs": "Horotiu",
+      "category": "Manufacturing & Processing",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076590"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-23",
+      "vacancyId": "30073337",
+      "title": "HouseKeeper",
+      "districts": "Waipa District",
+      "suburbs": "Cambridge",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073337"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-23",
+      "vacancyId": "30075878",
+      "title": "Pizza Cook and Delivery Person",
+      "districts": "Waipa District",
+      "suburbs": "Cambridge",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075878"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-23",
+      "vacancyId": "30075681",
+      "title": "Restaurant supervisor",
+      "districts": "Waipa District",
+      "suburbs": "Cambridge",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075681"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-23",
+      "vacancyId": "30074496",
+      "title": "Cleaner",
+      "districts": "Waitomo District",
+      "suburbs": "Te K\u016biti",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074496"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-23",
+      "vacancyId": "30072352",
+      "title": "Social Worker",
+      "districts": "Waitomo District",
+      "suburbs": "Te K\u016biti",
+      "category": "Health & Social Care",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30072352"
+    },
+    {
+      "day": "Wednesday",
+      "expiredDate": "2026-12-23",
+      "vacancyId": "30071735",
+      "title": "Wh\u0101nau Ora Navigator",
+      "districts": "Waitomo District",
+      "suburbs": "Te K\u016biti",
+      "category": "Health & Social Care",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30071735"
+    },
     {
       "day": "Tuesday",
       "expiredDate": "2026-12-22",
@@ -67,17 +166,6 @@
       "category": "Business Admin & Office",
       "pay": "$25.00 - $30.00 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077347"
-    },
-    {
-      "day": "Saturday",
-      "expiredDate": "2026-12-19",
-      "vacancyId": "30076380",
-      "title": "Skilled Labourer",
-      "districts": "Hamilton City",
-      "suburbs": "Melville",
-      "category": "Building & Trades",
-      "pay": "$25.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076380"
     },
     {
       "day": "Saturday",
@@ -729,17 +817,6 @@
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076106"
     },
     {
-      "day": "Thursday",
-      "expiredDate": "2026-12-10",
-      "vacancyId": "30076128",
-      "title": "Farm Assistant",
-      "districts": "Waipa District",
-      "suburbs": "Te Awamutu",
-      "category": "Seasonal & Outdoor Work",
-      "pay": "$26.00 - $28.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076128"
-    },
-    {
       "day": "Wednesday",
       "expiredDate": "2026-12-09",
       "vacancyId": "30076677",
@@ -1024,83 +1101,6 @@
       "category": "Retail, Hospitality & Tourism",
       "pay": "$26.33 - $30.81 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075488"
-    },
-    {
-      "day": "Tuesday",
-      "expiredDate": "2026-12-08",
-      "vacancyId": "30075038",
-      "title": "Forklift Driver",
-      "districts": "Western Bay of Plenty District, Hauraki District",
-      "suburbs": "Katikati",
-      "category": "Building & Trades",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075038"
-    },
-    {
-      "day": "Tuesday",
-      "expiredDate": "2026-12-08",
-      "vacancyId": "30075314",
-      "title": "Grounds Maintenance / Handy Person",
-      "districts": "Taupo District",
-      "suburbs": "Taup\u014d",
-      "category": "Building & Trades",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075314"
-    },
-    {
-      "day": "Tuesday",
-      "expiredDate": "2026-12-08",
-      "vacancyId": "30075120",
-      "title": "Labourer - General Hand",
-      "districts": "Hauraki District",
-      "suburbs": "Kerepehi",
-      "category": "Building & Trades",
-      "pay": "$24.00 - $27.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075120"
-    },
-    {
-      "day": "Tuesday",
-      "expiredDate": "2026-12-08",
-      "vacancyId": "30075017",
-      "title": "Customer Service Team Member (Taupo)",
-      "districts": "Taupo District",
-      "suburbs": "",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075017"
-    },
-    {
-      "day": "Tuesday",
-      "expiredDate": "2026-12-08",
-      "vacancyId": "30074678",
-      "title": "Barista",
-      "districts": "\u014ctorohanga District",
-      "suburbs": "\u014ctorohanga",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "$24.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074678"
-    },
-    {
-      "day": "Tuesday",
-      "expiredDate": "2026-12-08",
-      "vacancyId": "30073030",
-      "title": "Site Traffic Management Supervisor (STMS)",
-      "districts": "Waikato District",
-      "suburbs": "Horotiu",
-      "category": "Building & Trades",
-      "pay": "$30.00 - $35.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30073030"
-    },
-    {
-      "day": "Monday",
-      "expiredDate": "2026-12-07",
-      "vacancyId": "30075224",
-      "title": "Casual Bar/retail staff",
-      "districts": "Waikato District",
-      "suburbs": "Horsham Downs",
-      "category": "Business Admin & Office",
-      "pay": "$23.95 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075224"
     }
   ]
 }
