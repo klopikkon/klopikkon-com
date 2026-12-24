@@ -1,7 +1,51 @@
 {
-  "updatedAt": "2026-12-23T19:56:18.605862+00:00",
+  "updatedAt": "2026-12-24T19:55:58.384482+00:00",
   "total": 100,
   "expiredJobs": [
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-25",
+      "vacancyId": "30077577",
+      "title": "Storeperson",
+      "districts": "Hamilton City",
+      "suburbs": "Te Rapa",
+      "category": "Manufacturing & Processing",
+      "pay": "$25.00 - $28.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077577"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-25",
+      "vacancyId": "30076654",
+      "title": "Assistant Site Leader - TURANGI Z Fuel",
+      "districts": "Taupo District",
+      "suburbs": "T\u016brangi",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$25.00 - $30.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076654"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-25",
+      "vacancyId": "30076603",
+      "title": "Class 5 Truck Drivers TAUPO AREA",
+      "districts": "Taupo District",
+      "suburbs": "",
+      "category": "Transport Logistics & Warehousing",
+      "pay": "$30.00 - $35.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076603"
+    },
+    {
+      "day": "Friday",
+      "expiredDate": "2026-12-25",
+      "vacancyId": "30075343",
+      "title": "General production Worker",
+      "districts": "Taupo District",
+      "suburbs": "Taup\u014d",
+      "category": "Building & Trades",
+      "pay": "$24.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075343"
+    },
     {
       "day": "Thursday",
       "expiredDate": "2026-12-24",
@@ -1057,50 +1101,6 @@
       "category": "Retail, Hospitality & Tourism",
       "pay": "To be discussed",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075388"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-09",
-      "vacancyId": "30075078",
-      "title": "Paint Line Worker (Night Shift)",
-      "districts": "\u014ctorohanga District",
-      "suburbs": "\u014ctorohanga",
-      "category": "Manufacturing & Processing",
-      "pay": "$24.10 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075078"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-09",
-      "vacancyId": "30075122",
-      "title": "Timber Treatment operator",
-      "districts": "Hauraki District",
-      "suburbs": "Kerepehi",
-      "category": "Transport Logistics & Warehousing",
-      "pay": "$24.00 - $27.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075122"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-09",
-      "vacancyId": "30074769",
-      "title": "Assistant Manager",
-      "districts": "\u014ctorohanga District",
-      "suburbs": "\u014ctorohanga",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "$26.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074769"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-09",
-      "vacancyId": "30074841",
-      "title": "Water Reticulation Technician / Plumbers Assistant",
-      "districts": "Hamilton City",
-      "suburbs": "",
-      "category": "Building & Trades",
-      "pay": "$27.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30074841"
     }
   ]
 }
