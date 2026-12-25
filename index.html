@@ -94,6 +94,14 @@ function render(d){
       blurb: "OSRS group Ironman. Kill counts, collection log, and how far off rate you are."
     });
   }
+  if (!sites.some(function (s) { return String(s.path || "").replace(/\/+$/, "") === "/incoming"; })) {
+    sites.push({
+      path: "/incoming/",
+      title: "INCOMING: RECKONING",
+      access: "unlisted",
+      blurb: "3D WebGL2 multi-vehicle arcade alien-invasion shooter (5 theatres, 29-sortie campaign, Boss Rush)."
+    });
+  }
   for (const s of sites) {
     const a=document.createElement("a");
     a.className="card";

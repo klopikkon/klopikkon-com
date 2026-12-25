@@ -1,0 +1,88 @@
+{
+  "sfx": {
+    "sfx_primary_plasma": {
+      "file": "/audio/sfx/sfx_primary_plasma.ogg",
+      "volume": 0.45,
+      "pitchVariance": 0.08
+    },
+    "sfx_primary_laser": {
+      "file": "/audio/sfx/sfx_primary_laser.ogg",
+      "volume": 0.42,
+      "pitchVariance": 0.06
+    },
+    "sfx_secondary_rocket": {
+      "file": "/audio/sfx/sfx_secondary_rocket.ogg",
+      "volume": 0.65,
+      "pitchVariance": 0.05
+    },
+    "sfx_secondary_lightning": {
+      "file": "/audio/sfx/sfx_secondary_lightning.ogg",
+      "volume": 0.6,
+      "pitchVariance": 0.09
+    },
+    "sfx_explosion": {
+      "file": "/audio/sfx/sfx_explosion.ogg",
+      "volume": 0.85,
+      "pitchVariance": 0.12
+    },
+    "sfx_hit": {
+      "file": "/audio/sfx/sfx_hit.ogg",
+      "volume": 0.35,
+      "pitchVariance": 0.1
+    },
+    "sfx_shield_hit": {
+      "file": "/audio/sfx/sfx_shield_hit.ogg",
+      "volume": 0.55,
+      "pitchVariance": 0.08
+    },
+    "sfx_crystal": {
+      "file": "/audio/sfx/sfx_crystal.ogg",
+      "volume": 0.6,
+      "pitchVariance": 0.04
+    },
+    "sfx_wave_start": {
+      "file": "/audio/sfx/sfx_wave_start.ogg",
+      "volume": 0.7,
+      "pitchVariance": 0.0
+    },
+    "sfx_vehicle_switch": {
+      "file": "/audio/sfx/sfx_vehicle_switch.ogg",
+      "volume": 0.5,
+      "pitchVariance": 0.03
+    },
+    "sfx_rotor_loop": {
+      "file": "/audio/sfx/sfx_rotor_loop.ogg",
+      "volume": 0.42,
+      "pitchVariance": 0.0,
+      "loop": true
+    },
+    "sfx_jet_afterburner_loop": {
+      "file": "/audio/sfx/sfx_jet_afterburner_loop.ogg",
+      "volume": 0.38,
+      "pitchVariance": 0.0,
+      "loop": true
+    }
+  },
+  "music": {
+    "savannah": {
+      "file": "/audio/music/savannah_theme.ogg",
+      "volume": 0.45
+    },
+    "polar": {
+      "file": "/audio/music/polar_theme.ogg",
+      "volume": 0.45
+    },
+    "north_sea": {
+      "file": "/audio/music/north_sea_theme.ogg",
+      "volume": 0.45
+    },
+    "launch_complex": {
+      "file": "/audio/music/launch_complex_theme.ogg",
+      "volume": 0.45
+    },
+    "citadel": {
+      "file": "/audio/music/citadel_theme.ogg",
+      "volume": 0.48
+    }
+  }
+}
