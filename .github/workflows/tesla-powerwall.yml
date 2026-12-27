@@ -1,11 +1,14 @@
 name: Tesla Powerwall Schedule
 
 # Timer is cron-job.org workflow_dispatch only. GitHub on.schedule is off.
-# Surplus solar to car (plugged in, SoC<85%, Powerwall >=95%): 09:00-10:30 and 14:00-15:30, stop 16:00.
-# 11:00 sets 90% and 20A for the free grid window. 14:00 stops the free-window charge unless solar can take over.
-# Wake gate: 11 and 16 always. 09/10/14/15 only if already online, or last poll plugged AND PW>=95% and export>=1150W.
+# Morning (08:00-10:59): car-first. Solar goes to Spirit of Fire first + drain Powerwall toward 6% (to hit ~5% by 11:00).
+#   Limit 90%, cap 20A, PW discharge capped at 4.5kW with 300W buffer and no rounding up below 5A (avoid grid import).
+# 11:00 sets PW Backup + grid charge 100%, car 90% and 20A for the free grid window.
+# 14:00 ends free grid window (PW Self-Powered / 5%) and switches to afternoon Powerwall-first solar (14:00-17:30, cap 85%, 16A).
+# 18:00 stops solar charging and drops car limit to max(50, SoC-2).
+# Wake gate: 11 and 18 always. 08/09/10 if not unplugged, last SoC < 90, and (online or PW>8% or solar>=1200W).
+#   14/15/16/17 only if already online, or last poll not unplugged AND PW>=95% and export>=1150W.
 # Last plug/SoC is stored in energy/car_presence.json (no Tesla location API).
-# 09/10 morning solar skips if last SoC > 80 (do not wake the car to check). 11 and 14/15 unchanged.
 # Overnight: 04:00 if PW<40% enters Backup + grid charge + reserve 60%.
 # 05:00 stops that fill if SoC>=60% (Backup mode ignores reserve as a ceiling).
 # 06:00 always returns to Self-Powered + no grid charge + reserve 5%.
@@ -15,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       force_hour:
-        description: 'Override AEST hour (04, 05, 06, 09, 10, 11, 14, 15, 16). Empty = now.'
+        description: 'Override AEST/AEDT hour (04, 05, 06, 08, 09, 10, 11, 14, 15, 16, 17, 18). Empty = now.'
         required: false
         type: string
       status_only:
@@ -187,13 +190,13 @@ jobs:
           python3 /tmp/publish.py
 
       - name: Install tesla-control
-        if: github.event.inputs.status_only != 'true' && contains(fromJSON('["09","10","11","14","15","16"]'), steps.action.outputs.hour)
+        if: github.event.inputs.status_only != 'true' && contains(fromJSON('["08","09","10","11","14","15","16","17","18"]'), steps.action.outputs.hour)
         uses: actions/setup-go@v5
         with:
           go-version: '1.23'
 
       - name: Build tesla-control
-        if: github.event.inputs.status_only != 'true' && contains(fromJSON('["09","10","11","14","15","16"]'), steps.action.outputs.hour)
+        if: github.event.inputs.status_only != 'true' && contains(fromJSON('["08","09","10","11","14","15","16","17","18"]'), steps.action.outputs.hour)
         run: |
           git clone --depth 1 https://github.com/teslamotors/vehicle-command.git /tmp/vehicle-command
           cd /tmp/vehicle-command
@@ -201,10 +204,11 @@ jobs:
           echo "$HOME/go/bin" >> "$GITHUB_PATH"
 
       - name: Spirit of Fire charge limit
-        if: github.event.inputs.status_only != 'true' && contains(fromJSON('["09","10","11","14","15","16"]'), steps.action.outputs.hour)
+        if: github.event.inputs.status_only != 'true' && contains(fromJSON('["08","09","10","11","14","15","16","17","18"]'), steps.action.outputs.hour)
         env:
           TOKEN: ${{ steps.token.outputs.access_token }}
           HOUR: ${{ steps.action.outputs.hour }}
+          MIN: ${{ steps.action.outputs.minute }}
           SITE: ${{ secrets.ENERGY_SITE_ID }}
           TESLA_VEHICLE_ID: ${{ secrets.TESLA_VEHICLE_ID }}
           TESLA_PRIVATE_KEY: ${{ secrets.TESLA_PRIVATE_KEY }}
