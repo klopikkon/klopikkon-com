@@ -18,8 +18,10 @@ export TESLA_VIN="$VIN"
 CAR_STATE=$(echo "$VEHICLES" | jq -r --arg id "$TESLA_VEHICLE_ID" --arg vin "$VIN" '.response[] | select((.id|tostring)==$id or (.vehicle_id|tostring)==$id or .vin==$vin or .display_name=="Spirit of Fire") | .state' | head -1)
 LIVE=$(curl -sS "$BASE/energy_sites/$SITE/live_status" -H "Authorization: Bearer $TOKEN")
 PW=$(echo "$LIVE" | jq -r '.response.percentage_charged // 0')
+SOLAR=$(echo "$LIVE" | jq -r '.response.solar_power // 0')
 GRID=$(echo "$LIVE" | jq -r '.response.grid_power // 0')
 SURPLUS=$(echo "$GRID" | awk '{printf "%.0f", -$1}')
+MIN="${MIN:-$(TZ='Australia/Sydney' date +%M)}"
 MIN_W=1150
 
 LAST_PLUGGED=""
@@ -32,24 +34,24 @@ if [ -n "${GH_PAT:-}" ]; then
   echo "presence_last plugged=${LAST_PLUGGED:-unknown} soc=${LAST_SOC:-unknown} ts=$(echo "$PRES" | jq -r '.ts // empty' 2>/dev/null || true)"
 fi
 
-echo "wake_gate hour=$HOUR pw=$PW surplus_w=$SURPLUS min_w=$MIN_W state=${CAR_STATE:-unknown} last_plugged=${LAST_PLUGGED:-unknown} last_soc=${LAST_SOC:-unknown}"
+echo "wake_gate hour=$HOUR min=$MIN pw=$PW solar_w=$SOLAR surplus_w=$SURPLUS min_w=$MIN_W state=${CAR_STATE:-unknown} last_plugged=${LAST_PLUGGED:-unknown} last_soc=${LAST_SOC:-unknown}"
 should_wake=0
 case "$HOUR" in
-  11|16) should_wake=1; echo "wake_gate: $HOUR fixed window" ;;
-  09|10)
-    if [ -n "${LAST_SOC:-}" ] && awk -v s="$LAST_SOC" 'BEGIN { exit !(s+0 > 80) }'; then
-      echo "wake_gate: skip morning solar, last soc=$LAST_SOC > 80"
+  11|18) should_wake=1; echo "wake_gate: $HOUR fixed window" ;;
+  08|09|10)
+    if [ -n "${LAST_SOC:-}" ] && awk -v s="$LAST_SOC" 'BEGIN { exit !(s+0 >= 90) }'; then
+      echo "wake_gate: skip morning car-first, last soc=$LAST_SOC >= 90"
     elif [ "$CAR_STATE" = "online" ]; then
       should_wake=1; echo "wake_gate: already online"
     elif [ "$LAST_PLUGGED" = "false" ]; then
       echo "wake_gate: last poll unplugged — skip wake (assumed not at home)"
-    elif awk -v pw="$PW" -v s="$SURPLUS" -v m="$MIN_W" 'BEGIN { exit !((pw+0) >= 95 && (s+0) >= m) }'; then
-      should_wake=1; echo "wake_gate: surplus"
+    elif awk -v pw="$PW" -v sol="$SOLAR" 'BEGIN { exit !((pw+0) > 8 || (sol+0) >= 1200) }'; then
+      should_wake=1; echo "wake_gate: morning PW drain or solar available"
     else
-      echo "wake_gate: skip wake"
+      echo "wake_gate: skip wake (low PW and low solar)"
     fi
     ;;
-  14|15)
+  14|15|16|17)
     if [ "$CAR_STATE" = "online" ]; then
       should_wake=1; echo "wake_gate: already online"
     elif [ "$LAST_PLUGGED" = "false" ]; then
@@ -118,16 +120,131 @@ if [ "$HOUR" = "11" ]; then
   exit 0
 fi
 
-# same planner as tesla-powerwall.yml (if not plugged)
-echo 'aW1wb3J0IGpzb24sIHN5cwpob3VyID0gc3lzLmFyZ3ZbMV0KbGl2ZSA9IGpzb24ubG9hZChvcGVuKHN5cy5hcmd2WzJdKSkuZ2V0KCJyZXNwb25zZSIpIG9yIHt9CmNzID0gKGpzb24ubG9hZChvcGVuKHN5cy5hcmd2WzNdKSkuZ2V0KCJyZXNwb25zZSIpIG9yIHt9KS5nZXQoImNoYXJnZV9zdGF0ZSIpIG9yIHt9CnNvbGFyID0gZmxvYXQobGl2ZS5nZXQoInNvbGFyX3Bvd2VyIikgb3IgMCkKZ3JpZCA9IGZsb2F0KGxpdmUuZ2V0KCJncmlkX3Bvd2VyIikgb3IgMCkgICAjICtpbXBvcnQgLyAtZXhwb3J0CmJhdHQgPSBmbG9hdChsaXZlLmdldCgiYmF0dGVyeV9wb3dlciIpIG9yIDApICAjICtkaXNjaGFyZ2UKcHcgPSBmbG9hdChsaXZlLmdldCgicGVyY2VudGFnZV9jaGFyZ2VkIikgb3IgMCkKc29jID0gY3MuZ2V0KCJiYXR0ZXJ5X2xldmVsIikKc3RhdGUgPSAoY3MuZ2V0KCJjaGFyZ2luZ19zdGF0ZSIpIG9yICIiKQphbXBzX25vdyA9IGZsb2F0KGNzLmdldCgiY2hhcmdlcl9hY3R1YWxfY3VycmVudCIpIG9yIDApCnZvbHRzID0gZmxvYXQoY3MuZ2V0KCJjaGFyZ2VyX3ZvbHRhZ2UiKSBvciAwKQpwaGFzZXNfcmF3ID0gY3MuZ2V0KCJjaGFyZ2VyX3BoYXNlcyIpIG9yIDEKdHJ5OgogICAgcGhhc2VzX3JhdyA9IGludChwaGFzZXNfcmF3KQpleGNlcHQgRXhjZXB0aW9uOgogICAgcGhhc2VzX3JhdyA9IDEKcGhhc2VzID0gMyBpZiBwaGFzZXNfcmF3ID49IDIgZWxzZSAxCnZvbHRzID0gdm9sdHMgaWYgdm9sdHMgPiA1MCBlbHNlIDIzMC4wCmNhcl93ID0gYW1wc19ub3cgKiB2b2x0cyAqIHBoYXNlcyBpZiBzdGF0ZSA9PSAiQ2hhcmdpbmciIGVsc2UgMC4wCnN1cnBsdXMgPSBjYXJfdyAtIGdyaWQKcGx1Z2dlZCA9IHN0YXRlIG5vdCBpbiAoIkRpc2Nvbm5lY3RlZCIsICIiLCAiVW5rbm93biIpCnB3X2Z1bGwgPSBwdyA+PSA5NQpwcmludCgKICAgIGYiaG91cj17aG91cn0gcHc9e3B3Oi4xZn0gc29sYXI9e3NvbGFyOi4wZn1XIGdyaWQ9e2dyaWQ6LjBmfVcgYmF0dD17YmF0dDouMGZ9VyAiCiAgICBmImNhcj17Y2FyX3c6LjBmfVcgc3VycGx1cz17c3VycGx1czouMGZ9VyBzb2M9e3NvY30gc3RhdGU9e3N0YXRlfSBwbHVnZ2VkPXtwbHVnZ2VkfSIsCiAgICBmaWxlPXN5cy5zdGRlcnIsCikKCmRlZiBlbWl0KGFjdGlvbiwgYW1wcz0wLCBsaW1pdD0wLCByZWFzb249IiIpOgogICAgcHJpbnQoanNvbi5kdW1wcyh7ImFjdGlvbiI6IGFjdGlvbiwgImFtcHMiOiBpbnQoYW1wcyksICJsaW1pdCI6IGludChsaW1pdCksICJyZWFzb24iOiByZWFzb24sICJzb2MiOiBzb2N9KSkKCiMgVW5wbHVnZ2VkIC8gVW5rbm93biBmaXJzdDogbmV2ZXIgZmFpbCB0aGUgam9iIG9uIG5vX3NvYy4KaWYgbm90IHBsdWdnZWQ6CiAgICBpZiBob3VyID09ICIxNiI6CiAgICAgICAgZW1pdCgic2tpcCIsIHJlYXNvbj0iZW5kIG9mIDItNHBtIHdpbmRvdywgY2FyIG5vdCBwbHVnZ2VkIGluIikKICAgIGVsc2U6CiAgICAgICAgZW1pdCgic2tpcCIsIHJlYXNvbj0iY2FyIG5vdCBwbHVnZ2VkIGluIikKICAgIHN5cy5leGl0KDApCgppZiBzb2MgaXMgTm9uZToKICAgIGVtaXQoInNraXAiLCByZWFzb249Im5vX3NvYyIpCiAgICBzeXMuZXhpdCgwKQoKaWYgaG91ciA9PSAiMTYiOgogICAgZW1pdCgic3RvcF9mcmVlIiwgcmVhc29uPSJlbmQgb2YgMi00cG0gc29sYXIgd2luZG93IiwgbGltaXQ9bWF4KDUwLCBpbnQoc29jKSAtIDIpKQogICAgc3lzLmV4aXQoMCkKCmlmIGhvdXIgPT0gIjE0IiBhbmQgc29jID49IDg1OgogICAgZW1pdCgic3RvcF9mcmVlIiwgcmVhc29uPSJlbmQgZnJlZSB3aW5kb3csIGNhciBhbHJlYWR5ID49ODUlIiwgbGltaXQ9bWF4KDUwLCBpbnQoc29jKSAtIDIpKQogICAgc3lzLmV4aXQoMCkKCmlmIHNvYyA+PSA4NToKICAgIGVtaXQoInN0b3AiIGlmIHN0YXRlID09ICJDaGFyZ2luZyIgZWxzZSAic2tpcCIsIHJlYXNvbj0iY2FyIGFscmVhZHkgYXQgb3IgYWJvdmUgODUlIikKICAgIHN5cy5leGl0KDApCgppZiBub3QgcHdfZnVsbDoKICAgIGVtaXQoInN0b3AiIGlmIHN0YXRlID09ICJDaGFyZ2luZyIgZWxzZSAic2tpcCIsIHJlYXNvbj1mIlBvd2Vyd2FsbCB7cHc6LjBmfSUgbm90IGZ1bGwsIHNvbGFyIHNob3VsZCBmaWxsIGl0IGZpcnN0IikKICAgIHN5cy5leGl0KDApCgptaW5fdyA9IDUgKiAyMzAKaWYgc3VycGx1cyA8IG1pbl93OgogICAgZW1pdCgic3RvcCIgaWYgc3RhdGUgPT0gIkNoYXJnaW5nIiBlbHNlICJza2lwIiwgcmVhc29uPWYic3VycGx1cyB7c3VycGx1czouMGZ9VyBiZWxvdyB7bWluX3c6LjBmfVciKQogICAgc3lzLmV4aXQoMCkKCmFtcHMgPSBpbnQoKHN1cnBsdXMgLSAzMDApIC8gKHZvbHRzICogcGhhc2VzKSkKYW1wcyA9IG1heCg1LCBtaW4oMTYsIGFtcHMpKQplbWl0KCJzb2xhciIsIGFtcHM9YW1wcywgbGltaXQ9ODUsIHJlYXNvbj1mImRpdmVydCB+e2FtcHMgKiB2b2x0cyAqIHBoYXNlczouMGZ9VyB0byBjYXIgKGNhcCAxNkEpIikK' | base64 -d > /tmp/solar_plan.py
+cat > /tmp/solar_plan.py <<'PY'
+import json, sys
+
+hour = sys.argv[1]
+minute = int(sys.argv[2])
+live = json.load(open(sys.argv[3])).get("response") or {}
+cs = (json.load(open(sys.argv[4])).get("response") or {}).get("charge_state") or {}
+
+solar = float(live.get("solar_power") or 0)
+grid = float(live.get("grid_power") or 0)   # +import / -export
+batt = float(live.get("battery_power") or 0)  # +discharge / -charge
+pw = float(live.get("percentage_charged") or 0)
+soc = cs.get("battery_level")
+state = (cs.get("charging_state") or "")
+amps_now = float(cs.get("charger_actual_current") or 0)
+volts = float(cs.get("charger_voltage") or 0)
+phases_raw = cs.get("charger_phases") or 1
+try:
+    phases_raw = int(phases_raw)
+except Exception:
+    phases_raw = 1
+phases = 3 if phases_raw >= 2 else 1
+volts = volts if volts > 50 else 230.0
+car_w = amps_now * volts * phases if state == "Charging" else 0.0
+surplus_export = car_w - grid
+solar_net = car_w - grid - batt  # solar over house load (incl. power going to PW)
+plugged = state not in ("Disconnected", "", "Unknown")
+pw_full = pw >= 95
+pw_capacity_wh = 10226.0
+pw_floor_pct = 6.0
+pw_max_w = 4500.0
+buffer_w = 300.0
+watts_per_amp = volts * phases
+min_w = 5 * watts_per_amp
+
+print(
+    f"hour={hour}:{minute:02d} pw={pw:.1f}% solar={solar:.0f}W grid={grid:.0f}W batt={batt:.0f}W "
+    f"car={car_w:.0f}W solar_net={solar_net:.0f}W export_surplus={surplus_export:.0f}W "
+    f"soc={soc} state={state} plugged={plugged}",
+    file=sys.stderr,
+)
+
+def emit(action, amps=0, limit=0, reason=""):
+    print(json.dumps({"action": action, "amps": int(amps), "limit": int(limit), "reason": reason, "soc": soc}))
+
+# Unplugged / Unknown first: never fail the job on no_soc.
+if not plugged:
+    if hour == "18":
+        emit("skip", reason="end of afternoon solar window, car not plugged in")
+    else:
+        emit("skip", reason="car not plugged in")
+    sys.exit(0)
+
+if soc is None:
+    emit("skip", reason="no_soc")
+    sys.exit(0)
+
+# 18:00 fixed end-of-solar stop
+if hour == "18":
+    emit("stop_free", reason="end of 2-6pm solar window", limit=max(50, int(soc) - 2))
+    sys.exit(0)
+
+# Morning car-first mode (08:00-10:59): solar to car first + drain PW toward 6% by 11:00, limit 90%, max 20A
+if hour in ("08", "09", "10"):
+    if soc >= 90:
+        emit("stop" if state == "Charging" else "skip", reason="car already at or above 90%")
+        sys.exit(0)
+    if pw <= pw_floor_pct and grid > 150:
+        emit("stop" if state == "Charging" else "skip", reason=f"PW {pw:.1f}% <= {pw_floor_pct:.0f}% and importing {grid:.0f}W from grid")
+        sys.exit(0)
+
+    usable_wh = max(0.0, (pw - pw_floor_pct) / 100.0 * pw_capacity_wh)
+    hours_left = max(0.5, 11.0 - (int(hour) + minute / 60.0))
+    pw_drain_w = min(pw_max_w, usable_wh / hours_left) if pw > pw_floor_pct else 0.0
+    target_w = solar_net + pw_drain_w - buffer_w
+
+    if target_w < min_w:
+        emit("stop" if state == "Charging" else "skip", reason=f"morning budget {target_w:.0f}W below 5A ({min_w:.0f}W); avoiding grid")
+        sys.exit(0)
+
+    amps = min(20, int(target_w / watts_per_amp))
+    if amps < 5:
+        emit("stop" if state == "Charging" else "skip", reason=f"morning amps {amps}A below 5A; avoiding grid")
+        sys.exit(0)
+
+    emit(
+        "solar",
+        amps=amps,
+        limit=90,
+        reason=f"morning car-first: solar_net {solar_net:.0f}W + pw_drain {pw_drain_w:.0f}W - {buffer_w:.0f}W buf -> {amps}A (~{amps * watts_per_amp:.0f}W, cap 20A)",
+    )
+    sys.exit(0)
+
+# Afternoon Powerwall-first solar mode (14:00-17:59): keep PW >= 95%, cap 85%, max 16A
+if hour == "14" and soc >= 85:
+    emit("stop_free", reason="end free window, car already >=85%", limit=max(50, int(soc) - 2))
+    sys.exit(0)
+
+if soc >= 85:
+    emit("stop" if state == "Charging" else "skip", reason="car already at or above 85%")
+    sys.exit(0)
+
+if not pw_full:
+    emit("stop" if state == "Charging" else "skip", reason=f"Powerwall {pw:.0f}% not full, solar should fill it first")
+    sys.exit(0)
+
+if surplus_export < min_w:
+    emit("stop" if state == "Charging" else "skip", reason=f"surplus {surplus_export:.0f}W below {min_w:.0f}W")
+    sys.exit(0)
+
+amps = int((surplus_export - buffer_w) / watts_per_amp)
+if amps < 5:
+    emit("stop" if state == "Charging" else "skip", reason=f"surplus after buffer below 5A ({min_w:.0f}W)")
+    sys.exit(0)
+amps = min(16, amps)
+emit("solar", amps=amps, limit=85, reason=f"divert ~{amps * watts_per_amp:.0f}W to car (cap 16A)")
+PY
 printf '%s' "$LIVE" > /tmp/live.json
 printf '%s' "$DATA" > /tmp/car.json
-PLAN=$(python3 /tmp/solar_plan.py "$HOUR" /tmp/live.json /tmp/car.json)
+PLAN=$(python3 /tmp/solar_plan.py "$HOUR" "$MIN" /tmp/live.json /tmp/car.json)
 echo "$PLAN"
 ACTION=$(echo "$PLAN" | jq -r .action)
 REASON=$(echo "$PLAN" | jq -r .reason)
 case "$ACTION" in
-  solar) AMPS=$(echo "$PLAN" | jq -r .amps); set_limit 85; tesla_ok charging-set-amps "$AMPS"; tesla_ok charging-start || true ;;
+  solar) AMPS=$(echo "$PLAN" | jq -r .amps); LIMIT=$(echo "$PLAN" | jq -r .limit); set_limit "$LIMIT"; tesla_ok charging-set-amps "$AMPS"; tesla_ok charging-start || true ;;
   stop_free) LIMIT=$(echo "$PLAN" | jq -r .limit); set_limit "$LIMIT"; tesla_ok charging-stop || true ;;
   stop) tesla_ok charging-stop || true ;;
   skip|error) echo "No car action ($REASON)" ;;
