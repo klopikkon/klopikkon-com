@@ -1,7 +1,18 @@
 {
-  "updatedAt": "2026-12-27T19:56:03.437957+00:00",
+  "updatedAt": "2026-12-28T19:56:02.225673+00:00",
   "total": 100,
   "expiredJobs": [
+    {
+      "day": "Tuesday",
+      "expiredDate": "2026-12-29",
+      "vacancyId": "30077701",
+      "title": "Coordinator for Volunteers",
+      "districts": "Hamilton City",
+      "suburbs": "Frankton (Hamilton City)",
+      "category": "Manufacturing & Processing",
+      "pay": "$33.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077701"
+    },
     {
       "day": "Friday",
       "expiredDate": "2026-12-25",
@@ -1090,17 +1101,6 @@
       "category": "Seasonal & Outdoor Work",
       "pay": "$25.00 - $30.00 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075300"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-09",
-      "vacancyId": "30075388",
-      "title": "Assistant Manager",
-      "districts": "Waipa District",
-      "suburbs": "Te Awamutu",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "To be discussed",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075388"
     }
   ]
 }
