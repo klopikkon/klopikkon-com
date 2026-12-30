@@ -1,6 +1,6 @@
 {
-  "plugged": true,
-  "state": "Complete",
-  "soc": 89,
-  "ts": "2026-12-30T18:01:59+1100"
+  "plugged": false,
+  "state": "Disconnected",
+  "soc": 87,
+  "ts": "2026-12-31T08:01:57+1100"
 }
