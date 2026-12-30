@@ -1,7 +1,62 @@
 {
-  "updatedAt": "2026-12-29T19:56:04.355890+00:00",
+  "updatedAt": "2026-12-30T19:56:24.861215+00:00",
   "total": 100,
   "expiredJobs": [
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-31",
+      "vacancyId": "30077577",
+      "title": "Storeperson",
+      "districts": "Hamilton City",
+      "suburbs": "Te Rapa",
+      "category": "Manufacturing & Processing",
+      "pay": "$25.00 - $28.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077577"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-31",
+      "vacancyId": "30077701",
+      "title": "Coordinator for Volunteers",
+      "districts": "Hamilton City",
+      "suburbs": "Frankton (Hamilton City)",
+      "category": "Manufacturing & Processing",
+      "pay": "$33.00 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077701"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-31",
+      "vacancyId": "30077593",
+      "title": "IT Support Engineer",
+      "districts": "Hamilton City",
+      "suburbs": "Chartwell",
+      "category": "Business Admin & Office",
+      "pay": "To be discussed",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077593"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-31",
+      "vacancyId": "30075626",
+      "title": "Tomato Packhouse Quality Control Officer",
+      "districts": "Waipa District",
+      "suburbs": "\u014chaup\u014d",
+      "category": "Business Admin & Office",
+      "pay": "$27.66 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075626"
+    },
+    {
+      "day": "Thursday",
+      "expiredDate": "2026-12-31",
+      "vacancyId": "30076339",
+      "title": "Part-Time Facilities Cleaner",
+      "districts": "Waipa District",
+      "suburbs": "Te Awamutu",
+      "category": "Retail, Hospitality & Tourism",
+      "pay": "$23.95 (Hourly rate)",
+      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076339"
+    },
     {
       "day": "Wednesday",
       "expiredDate": "2026-12-30",
@@ -45,17 +100,6 @@
       "category": "Transport Logistics & Warehousing",
       "pay": "$26.00 - $30.00 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076653"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-30",
-      "vacancyId": "30077303",
-      "title": "Washroom Assistant",
-      "districts": "Matamata-Piako District",
-      "suburbs": "Matamata",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "$28.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077303"
     },
     {
       "day": "Wednesday",
@@ -353,17 +397,6 @@
       "category": "Business Admin & Office",
       "pay": "$23.95 - $28.95 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077390"
-    },
-    {
-      "day": "Tuesday",
-      "expiredDate": "2026-12-22",
-      "vacancyId": "30077341",
-      "title": "Commercial Cleaner",
-      "districts": "Hamilton City",
-      "suburbs": "Te Rapa",
-      "category": "Retail, Hospitality & Tourism",
-      "pay": "$24.00 - $30.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30077341"
     },
     {
       "day": "Tuesday",
@@ -1068,39 +1101,6 @@
       "category": "Retail, Hospitality & Tourism",
       "pay": "$23.95 (Hourly rate)",
       "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076338"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-09",
-      "vacancyId": "30076700",
-      "title": "Receptionist",
-      "districts": "Hamilton City",
-      "suburbs": "Chartwell",
-      "category": "Business Admin & Office",
-      "pay": "$29.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076700"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-09",
-      "vacancyId": "30075200",
-      "title": "Caregiver/Support Worker",
-      "districts": "Hamilton City",
-      "suburbs": "Huntington",
-      "category": "Health & Social Care",
-      "pay": "$30.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30075200"
-    },
-    {
-      "day": "Wednesday",
-      "expiredDate": "2026-12-09",
-      "vacancyId": "30076302",
-      "title": "Warehouse Forklift Driver",
-      "districts": "Hamilton City",
-      "suburbs": "Te Rapa",
-      "category": "Building & Trades",
-      "pay": "$25.00 - $32.00 (Hourly rate)",
-      "url": "https://new.my.msd.govt.nz/en/jobs/vacancy/30076302"
     }
   ]
 }
