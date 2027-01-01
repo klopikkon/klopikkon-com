@@ -148,6 +148,7 @@ surplus_export = car_w - grid
 solar_net = car_w - grid - batt  # solar over house load (incl. power going to PW)
 plugged = state not in ("Disconnected", "", "Unknown")
 pw_full = pw >= 95
+pw_keep = pw >= 90  # hysteresis floor while already charging
 pw_capacity_wh = 10226.0
 pw_floor_pct = 6.0
 pw_max_w = 4500.0
@@ -213,7 +214,7 @@ if hour in ("08", "09", "10"):
     )
     sys.exit(0)
 
-# Afternoon Powerwall-first solar mode (14:00-17:59): keep PW >= 95%, cap 85%, max 16A
+# Afternoon Powerwall-first solar mode (14:00-17:59): start PW >= 95%, hold >= 90% while charging, cap 85%, max 16A
 if hour == "14" and soc >= 85:
     emit("stop_free", reason="end free window, car already >=85%", limit=max(50, int(soc) - 2))
     sys.exit(0)
@@ -222,8 +223,12 @@ if soc >= 85:
     emit("stop" if state == "Charging" else "skip", reason="car already at or above 85%")
     sys.exit(0)
 
-if not pw_full:
-    emit("stop" if state == "Charging" else "skip", reason=f"Powerwall {pw:.0f}% not full, solar should fill it first")
+if state == "Charging":
+    if not pw_keep:
+        emit("stop", reason=f"Powerwall {pw:.1f}% below 90% hysteresis floor, solar should refill it")
+        sys.exit(0)
+elif not pw_full:
+    emit("skip", reason=f"Powerwall {pw:.1f}% below 95% start threshold, solar should fill it first")
     sys.exit(0)
 
 if surplus_export < min_w:
