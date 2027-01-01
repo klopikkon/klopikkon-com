@@ -1,6 +1,6 @@
 {
   "plugged": true,
-  "state": "Stopped",
-  "soc": 63,
-  "ts": "2027-01-01T15:31:54+1100"
+  "state": "Charging",
+  "soc": 66,
+  "ts": "2027-01-01T16:01:51+1100"
 }
