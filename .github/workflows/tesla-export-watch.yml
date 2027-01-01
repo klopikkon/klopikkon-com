@@ -1,0 +1,219 @@
+name: Tesla Export Watch
+
+# Lightweight afternoon solar export watcher (workflow_dispatch only — trigger via cron-job.org every 5 min, 14:00-17:55 AEDT).
+# Checks Powerwall live_status ONLY (does NOT wake the car or build tesla-control).
+# Dispatches tesla-start-charge.yml only when PW >= 95%, export >= 1150W, car is plugged & not Charging & SoC < 85%,
+# and no other Tesla workflow is active or ran start-charge within the last 15 minutes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Log decision without dispatching tesla-start-charge.yml.'
+        required: false
+        type: boolean
+        default: false
+      force_window:
+        description: 'Bypass 14:00-17:59 Sydney time check.'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tesla-export-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Quick pre-check (window, concurrency, presence, cooldown)
+        id: precheck
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          REPO: ${{ github.repository }}
+          FORCE_WINDOW: ${{ github.event.inputs.force_window }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+
+          repo = os.environ["REPO"]
+          pat = os.environ["GH_PAT"]
+          force_window = os.environ.get("FORCE_WINDOW") == "true"
+
+          now_syd = datetime.now(ZoneInfo("Australia/Sydney"))
+          print(f"syd_now={now_syd.isoformat()}")
+          if not force_window and now_syd.hour not in (14, 15, 16, 17):
+              print("skip: outside 14:00-17:59 Sydney window")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write("proceed=false\n")
+              raise SystemExit(0)
+
+          def gh_get(path):
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}/{path}",
+                  headers={
+                      "Authorization": f"token {pat}",
+                      "Accept": "application/vnd.github+json",
+                      "User-Agent": "tesla-export-watch",
+                  },
+              )
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  return json.loads(r.read().decode("utf-8"))
+
+          # 1. Check car_presence.json
+          pres = json.loads(urllib.request.urlopen(
+              urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}/contents/energy/car_presence.json?ref=main",
+                  headers={"Authorization": f"token {pat}", "Accept": "application/vnd.github.raw"},
+              ),
+              timeout=15,
+          ).read().decode("utf-8"))
+          print("presence:", json.dumps(pres))
+          plugged = pres.get("plugged")
+          state = str(pres.get("state") or "")
+          soc = pres.get("soc")
+
+          if plugged is False:
+              print("skip: last poll says unplugged")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write("proceed=false\n")
+              raise SystemExit(0)
+          if state.lower() == "charging":
+              print("skip: last poll says already Charging")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write("proceed=false\n")
+              raise SystemExit(0)
+          if soc is not None and float(soc) >= 85:
+              print(f"skip: last SoC {soc}% >= 85%")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write("proceed=false\n")
+              raise SystemExit(0)
+
+          # 2. Avoid overlapping token rotation with tesla-powerwall.yml / tesla-start-charge.yml
+          for wf in ("tesla-powerwall.yml", "tesla-start-charge.yml"):
+              runs = gh_get(f"actions/workflows/{wf}/runs?per_page=5").get("workflow_runs", [])
+              active = [r for r in runs if r.get("status") in ("queued", "in_progress", "waiting")]
+              if active:
+                  print(f"skip: {wf} currently active (run {active[0]['id']} status={active[0]['status']})")
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                      f.write("proceed=false\n")
+                  raise SystemExit(0)
+              if wf == "tesla-start-charge.yml" and runs:
+                  last_ts = datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00"))
+                  age_s = (datetime.now(timezone.utc) - last_ts).total_seconds()
+                  print(f"last tesla-start-charge age_s={age_s:.0f}")
+                  if age_s < 900:
+                      print(f"skip: cooldown ({age_s:.0f}s < 900s)")
+                      with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                          f.write("proceed=false\n")
+                      raise SystemExit(0)
+
+          print("precheck=ok")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("proceed=true\n")
+          PY
+
+      - name: Install PyNaCl
+        if: steps.precheck.outputs.proceed == 'true'
+        run: pip install -q pynacl cryptography
+
+      - name: Refresh access token and rotate secret
+        id: token
+        if: steps.precheck.outputs.proceed == 'true'
+        run: |
+          set -euo pipefail
+          RESPONSE=$(curl -sS -X POST "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            -d "grant_type=refresh_token" \
+            -d "client_id=${{ secrets.TESLA_CLIENT_ID }}" \
+            -d "refresh_token=${{ secrets.TESLA_REFRESH_TOKEN }}")
+          ACCESS_TOKEN=$(echo "$RESPONSE" | jq -r .access_token)
+          NEW_REFRESH=$(echo "$RESPONSE" | jq -r .refresh_token)
+          if [ "$ACCESS_TOKEN" = "null" ] || [ -z "$ACCESS_TOKEN" ]; then
+            echo "Failed to refresh token"
+            exit 1
+          fi
+          echo "access_token=$ACCESS_TOKEN" >> "$GITHUB_OUTPUT"
+          if [ "$NEW_REFRESH" != "null" ] && [ -n "$NEW_REFRESH" ]; then
+            cat > /tmp/encrypt.py << 'EOPY'
+          from base64 import b64encode
+          from nacl import encoding, public
+          import sys
+          public_key = public.PublicKey(sys.argv[1], encoding.Base64Encoder())
+          print(b64encode(public.SealedBox(public_key).encrypt(sys.argv[2].encode())).decode())
+          EOPY
+            KEY_RESPONSE=$(curl -sS -H "Authorization: token ${{ secrets.GH_PAT }}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/secrets/public-key")
+            KEY_ID=$(echo "$KEY_RESPONSE" | jq -r .key_id)
+            PUBLIC_KEY=$(echo "$KEY_RESPONSE" | jq -r .key)
+            ENCRYPTED=$(python3 /tmp/encrypt.py "$PUBLIC_KEY" "$NEW_REFRESH")
+            HTTP=$(curl -sS -o /tmp/secret-put.out -w "%{http_code}" -X PUT \
+              -H "Authorization: token ${{ secrets.GH_PAT }}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/secrets/TESLA_REFRESH_TOKEN" \
+              -d "{\"encrypted_value\":\"$ENCRYPTED\",\"key_id\":\"$KEY_ID\"}")
+            echo "TESLA_REFRESH_TOKEN HTTP $HTTP"
+            if [ "$HTTP" -ge 300 ]; then
+              echo "ERROR: failed to rotate TESLA_REFRESH_TOKEN"
+              exit 1
+            fi
+          fi
+
+      - name: Check Powerwall export and trigger start-charge if ready
+        if: steps.precheck.outputs.proceed == 'true'
+        env:
+          TOKEN: ${{ steps.token.outputs.access_token }}
+          SITE: ${{ secrets.ENERGY_SITE_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          LIVE=$(curl -sS "https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/energy_sites/$SITE/live_status" \
+            -H "Authorization: Bearer $TOKEN")
+          echo "$LIVE" | jq '{solar:.response.solar_power, grid:.response.grid_power, batt:.response.battery_power, load:.response.load_power, pw:.response.percentage_charged}'
+          python3 - "$LIVE" <<'PY'
+          import json, os, sys, urllib.request
+
+          resp = (json.loads(sys.argv[1]).get("response") or {})
+          pw = float(resp.get("percentage_charged") or 0)
+          grid = float(resp.get("grid_power") or 0)  # +import / -export
+          solar = float(resp.get("solar_power") or 0)
+          export_w = -grid
+          dry_run = os.environ.get("DRY_RUN") == "true"
+
+          print(f"check pw={pw:.2f}% solar={solar:.0f}W export={export_w:.0f}W dry_run={dry_run}")
+          if pw < 95.0:
+              print(f"skip: pw {pw:.2f}% < 95.0%")
+              raise SystemExit(0)
+          if export_w < 1150.0:
+              print(f"skip: export {export_w:.0f}W < 1150W")
+              raise SystemExit(0)
+
+          if dry_run:
+              print("DRY RUN: would dispatch tesla-start-charge.yml")
+              raise SystemExit(0)
+
+          repo = os.environ["REPO"]
+          pat = os.environ["GH_PAT"]
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/workflows/tesla-start-charge.yml/dispatches",
+              data=json.dumps({"ref": "main"}).encode("utf-8"),
+              method="POST",
+              headers={
+                  "Authorization": f"token {pat}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+                  "User-Agent": "tesla-export-watch",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=20) as r:
+              print(f"DISPATCHED tesla-start-charge.yml HTTP {r.status}")
+          PY
